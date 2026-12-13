@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game leo núi Fansipan</title><meta name="description" content="Trò chơi leo núi đơn giản: tránh đá lăn, nhặt nước và chạm đỉnh Fansipan 3.143 m."><style>
+:root{--bg:#0b1d1a;--card:#12302b;--ink:#eef6f3;--mut:#a8c2ba;--acc:#f4b942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--acc)}
+header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.2rem;flex-wrap:wrap;gap:.5rem}header a{text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:1rem 1.2rem 3rem;text-align:center}h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.3rem)}p{color:var(--mut);margin:.4rem 0}
+canvas{width:min(100%,400px);height:auto;border-radius:16px;display:block;margin:1rem auto;touch-action:none;background:#12302b;box-shadow:0 8px 30px #0008}
+.tip{background:var(--card);border-radius:14px;padding:.9rem 1.1rem;text-align:left;margin-top:1rem}
+</style></head><body>
+<header><b>⛰️ Trekking Việt Nam</b><a href="./">← Về trang chủ</a></header>
+<main><h1>Chinh phục Fansipan</h1><p>Leo từ chân núi lên đỉnh 3.143 m. Tránh đá lăn, nhặt chai nước để giữ sức.</p>
+<canvas id="c" width="360" height="560" aria-label="Màn hình trò chơi leo núi"></canvas>
+<p><b>Điều khiển:</b> phím ← → hoặc A / D. Trên điện thoại, chạm giữ nửa trái hoặc nửa phải màn hình. Nhấn Space hoặc chạm để bắt đầu.</p>
+<div class="tip"><b>Mẹo từ thực tế:</b> khi leo núi thật, hãy uống nước đều, giữ nhịp đi ổn định và không để thể lực cạn kiệt. Xem thêm phần <a href="./#chuanbi">chuẩn bị</a> trên trang chủ.</div></main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=360,H=560,GOAL=3143,PY=470;
+const zones=[[0,'Chân núi'],[800,'Rừng già'],[1800,'Rừng đỗ quyên'],[2500,'Rừng trúc lùn'],[2900,'Biển mây']];
+let st,keys={},ptr=0,best=0,bestT=0,last=0;
+try{best=+localStorage.getItem('best')||0;bestT=+localStorage.getItem('bestT')||0}catch(e){}
+function reset(){st={alt:0,px:W/2,hp:3,sta:100,obj:[],t:0,inv:0,run:false,over:false,win:false,why:'',msg:'',mt:0,time:0,z:0}}
+reset();
+function start(){reset();st.run=true;toast('Bắt đầu: '+zones[0][1])}
+function toast(s){st.msg=s;st.mt=2.2}
+function save(){try{localStorage.setItem('best',best);localStorage.setItem('bestT',bestT)}catch(e){}}
+function finish(win,why){st.run=false;st.over=true;st.win=win;st.why=why;best=Math.max(best,Math.floor(st.alt));if(win&&(!bestT||st.time<bestT))bestT=st.time;save()}
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=1;if((e.key===' '||e.key==='Enter')&&!st.run)start()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+c.addEventListener('pointerdown',e=>{if(!st.run){start();return}ptr=e.offsetX<c.clientWidth/2?-1:1});
+['pointerup','pointerleave','pointercancel'].forEach(n=>c.addEventListener(n,()=>ptr=0));
+function update(dt){
+if(!st.run)return;
+st.time+=dt;
+let d=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0)+ptr;d=Math.max(-1,Math.min(1,d));
+st.px=Math.max(26,Math.min(W-26,st.px+d*280*dt));
+st.alt+=(st.sta>20?40:26)*dt;
+st.sta-=3.5*dt;st.inv-=dt;st.mt-=dt;
+st.t-=dt;
+if(st.t<=0){st.t=Math.max(.45,.85-st.alt/7000);st.obj.push({x:20+Math.random()*(W-40),y:-20,w:Math.random()<.22})}
+const v=160+st.alt/24;
+st.obj=st.obj.filter(o=>{
+o.y+=v*dt;
+if(Math.hypot(o.x-st.px,o.y-PY)<24){
+if(o.w){st.sta=Math.min(100,st.sta+25);toast('+ Nước, hồi sức!')}
+else if(st.inv<=0){st.hp--;st.inv=1.2;st.sta-=10;toast('Trúng đá lăn!')}
+return false}
+return o.y<H+20});
+for(let i=zones.length-1;i>st.z;i--)if(st.alt>=zones[i][0]){st.z=i;toast('Đã tới: '+zones[i][1]);break}
+if(st.alt>=GOAL){st.alt=GOAL;finish(true,'')}
+else if(st.hp<=0)finish(false,'Bạn bị đá lăn đánh gục.');
+else if(st.sta<=0)finish(false,'Bạn đã kiệt sức.');
+}
+function draw(){
+const t=Math.min(1,st.alt/GOAL),g=x.createLinearGradient(0,0,0,H);
+g.addColorStop(0,'hsl(205,65%,'+(30+45*t)+'%)');g.addColorStop(1,'hsl('+(150-40*t)+',45%,'+(22+30*t)+'%)');
+x.fillStyle=g;x.fillRect(0,0,W,H);
+x.fillStyle='#fff';x.globalAlpha=.35*t;
+for(let i=0;i<7;i++){const cx=(i*97+30)%W,cy=((i*131+st.alt*3)%(H+80))-40;x.beginPath();x.ellipse(cx,cy,50,16,0,0,7);x.fill()}
+x.globalAlpha=1;x.fillStyle='#1b2a26';
+for(const s of [0,1]){x.beginPath();for(let y=0;y<=H;y+=10){const e=16+12*Math.sin((y-st.alt*2)/38+s*2);const px=s?W-e:e;y?x.lineTo(px,y):x.moveTo(px,y)}x.lineTo(s?W:0,H);x.lineTo(s?W:0,0);x.fill()}
+for(const o of st.obj){
+if(o.w){x.fillStyle='#4aa8ff';x.fillRect(o.x-6,o.y-12,12,22);x.fillStyle='#fff';x.fillRect(o.x-4,o.y-16,8,5)}
+else{x.fillStyle='#7d7d78';x.beginPath();x.arc(o.x,o.y,14,0,7);x.fill();x.fillStyle='#5b5b57';x.beginPath();x.arc(o.x-4,o.y-3,4,0,7);x.fill()}}
+if(!(st.inv>0&&Math.floor(st.inv*10)%2)){
+const s=Math.sin(st.time*10)*4;
+x.fillStyle='#2f6f4f';x.fillRect(st.px+2,PY-12,12,22);
+x.fillStyle='#e8744f';x.fillRect(st.px-9,PY-10,18,22);
+x.fillStyle='#2b3a55';x.fillRect(st.px-8,PY+12,6,12+s);x.fillRect(st.px+2,PY+12,6,12-s);
+x.fillStyle='#f1c9a5';x.beginPath();x.arc(st.px,PY-18,8,0,7);x.fill();
+x.fillStyle='#f4b942';x.fillRect(st.px-9,PY-27,18,6)}
+x.fillStyle='#000a';x.fillRect(0,0,W,40);
+x.fillStyle='#fff';x.font='bold 15px system-ui,sans-serif';x.textAlign='left';
+x.fillText('⛰ '+Math.floor(st.alt)+' / '+GOAL+' m',10,25);
+x.textAlign='right';x.fillText('❤'.repeat(Math.max(0,st.hp)),W-10,25);
+x.fillStyle='#333';x.fillRect(0,40,W,7);x.fillStyle=st.sta>20?'#5cc08a':'#ef6a5b';x.fillRect(0,40,W*Math.max(0,st.sta)/100,7);
+if(st.mt>0&&st.run){x.textAlign='center';x.fillStyle='#fff';x.font='bold 17px system-ui,sans-serif';x.fillText(st.msg,W/2,90)}
+if(!st.run){
+x.fillStyle='#000b';x.fillRect(0,0,W,H);x.textAlign='center';x.fillStyle='#fff';
+x.font='bold 26px system-ui,sans-serif';
+if(st.win){x.fillText('Chạm đỉnh Fansipan!',W/2,210);x.font='16px system-ui,sans-serif';x.fillText('3.143 m trong '+st.time.toFixed(1)+' giây',W/2,245)}
+else if(st.over){x.fillText('Chưa tới đỉnh',W/2,210);x.font='16px system-ui,sans-serif';x.fillText(st.why+' Bạn đạt '+Math.floor(st.alt)+' m.',W/2,245)}
+else{x.fillText('Chinh phục Fansipan',W/2,210);x.font='16px system-ui,sans-serif';x.fillText('Tránh đá, nhặt nước, lên đỉnh 3.143 m',W/2,245)}
+x.fillStyle='#f4b942';x.font='bold 18px system-ui,sans-serif';x.fillText(st.over?'Chạm hoặc nhấn Space để chơi lại':'Chạm hoặc nhấn Space để bắt đầu',W/2,310);
+x.fillStyle='#a8c2ba';x.font='14px system-ui,sans-serif';
+x.fillText('Kỷ lục độ cao: '+best+' m'+(bestT?' · nhanh nhất '+bestT.toFixed(1)+' s':''),W/2,350)}
+}
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
