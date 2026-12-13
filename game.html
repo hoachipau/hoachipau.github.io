@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game leo núi Fansipan</title><meta name="description" content="Trò chơi leo núi đơn giản: tránh đá lăn và bãi phân, nhặt nước, giữ Space để tăng tốc và chạm đỉnh Fansipan 3.143 m."><style>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game leo núi Fansipan</title><meta name="description" content="Trò chơi leo núi: đi qua cỏ bụi, rừng rêu, rừng trúc, tránh đá và phân trên đường hẹp, giữ Space để tăng tốc và chạm đỉnh chóp Fansipan 3.143 m."><style>
 :root{--bg:#0b1d1a;--card:#12302b;--ink:#eef6f3;--mut:#a8c2ba;--acc:#f4b942}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--acc)}
 header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.2rem;flex-wrap:wrap;gap:.5rem}header a{text-decoration:none}
@@ -8,14 +8,14 @@ canvas{width:min(100%,400px);height:auto;border-radius:16px;display:block;margin
 .tip{background:var(--card);border-radius:14px;padding:.9rem 1.1rem;text-align:left;margin-top:1rem}
 </style></head><body>
 <header><b>⛰️ Trekking Việt Nam</b><a href="./">← Về trang chủ</a></header>
-<main><h1>Chinh phục Fansipan</h1><p>Leo từ chân núi lên đỉnh 3.143 m. Tránh đá lăn và bãi phân, nhặt chai nước để giữ sức.</p>
+<main><h1>Chinh phục Fansipan</h1><p>Leo từ chân núi lên đỉnh chóp 3.143 m. Tránh đá lăn và bãi phân, nhặt chai nước để giữ sức.</p>
 <canvas id="c" width="360" height="560" aria-label="Màn hình trò chơi leo núi"></canvas>
 <button id="b" type="button">⚡ Giữ để tăng tốc</button>
 <p><b>Điều khiển:</b> phím ← → hoặc A / D để di chuyển, <b>giữ Space</b> để tăng tốc (tốn thể lực gấp đôi). Trên điện thoại, chạm giữ nửa trái hoặc nửa phải màn hình và giữ nút tăng tốc. Nhấn Space hoặc chạm để bắt đầu.</p>
-<div class="tip"><b>Luật chơi:</b> đá lăn làm mất 1 tim. Dính bãi phân thì bị chậm lại 2 giây và mất chút thể lực. Chai nước hồi 30 thể lực. Mẹo thực tế: khi leo núi thật, hãy uống nước đều và giữ nhịp đi ổn định. Xem thêm phần <a href="./#chuanbi">chuẩn bị</a> trên trang chủ.</div></main>
+<div class="tip"><b>Hành trình:</b> dưới 2.000 m là đường rộng giữa cỏ bụi, sau đó là rừng rêu rồi rừng trúc, đường càng lên cao càng hẹp, gần đỉnh chỉ vừa hai người tránh nhau. <b>Luật chơi:</b> đá lăn làm mất 1 tim. Dính bãi phân thì bị chậm lại 2 giây và mất chút thể lực. Chai nước hồi 30 thể lực. Mẹo thực tế: khi leo núi thật, hãy uống nước đều và giữ nhịp đi ổn định. Xem thêm phần <a href="./#chuanbi">chuẩn bị</a> trên trang chủ.</div></main>
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d'),W=360,H=560,GOAL=3143,PY=470;
-const zones=[[0,'Chân núi'],[800,'Rừng già'],[1800,'Rừng đỗ quyên'],[2500,'Rừng trúc lùn'],[2900,'Biển mây']];
+const c=document.getElementById('c'),x=c.getContext('2d'),W=360,H=560,GOAL=3143,PY=470,PXM=5;
+const zones=[[0,'Chân núi: cỏ bụi'],[2000,'Rừng rêu'],[2600,'Rừng trúc'],[3050,'Đỉnh chóp!']];
 let st,keys={},ptr=0,btn=0,best=0,bestT=0,last=0;
 try{best=+localStorage.getItem('best')||0;bestT=+localStorage.getItem('bestT')||0}catch(e){}
 function reset(){st={alt:0,px:W/2,hp:3,sta:100,obj:[],t:0,inv:0,slow:0,boost:false,run:false,over:false,win:false,why:'',msg:'',mt:0,time:0,z:0}}
@@ -31,24 +31,29 @@ c.addEventListener('pointerdown',e=>{if(!st.run){start();return}ptr=e.offsetX<c.
 const bb=document.getElementById('b');
 bb.addEventListener('pointerdown',e=>{e.preventDefault();btn=1;if(!st.run)start()});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>bb.addEventListener(n,()=>btn=0));
+/* Địa hình: nửa bề rộng đường theo độ cao, tâm đường uốn lượn */
+function half(a){if(a<1900)return 150;if(a<2800)return 150-(a-1900)/900*98;if(a<3060)return 52;if(a<GOAL)return 52*(1-(a-3060)/(GOAL-3060));return 0}
+function cxAt(u){const a=u/PXM,k=Math.max(0,Math.min(1,(3040-a)/200));return W/2+(Math.sin(u/420)*28+Math.sin(u/170)*10)*k}
+function bounds(){const hh=Math.max(half(st.alt)-15,0),cx=cxAt(st.alt*PXM);return[cx-hh,cx+hh]}
 function spawn(){
-const q=Math.random(),k=q<.22?'w':q<.45?'p':'r',pts=[];
+const q=Math.random(),k=q<.22?'w':q<.45?'p':'r',pts=[],a=st.alt+(PY+24)/PXM,sc=Math.max(.6,Math.min(1,(half(a)-40)/110));
 if(k==='r')for(let i=0;i<9;i++)pts.push([i/9*6.283,.75+Math.random()*.45]);
-st.obj.push({x:20+Math.random()*(W-40),y:-24,k,r:k==='r'?11+Math.random()*8:13,pts,a:Math.random()*6,sp:(Math.random()-.5)*4});
+st.obj.push({x:W/2,y:-24,k,sc,r:k==='r'?(11+Math.random()*8)*sc:13*sc,pts,f:(Math.random()*2-1)*(k==='w'?.7:.8),a:Math.random()*6,sp:(Math.random()-.5)*4});
 }
 function update(dt){
 if(!st.run)return;
 st.time+=dt;
 let d=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0)+ptr;d=Math.max(-1,Math.min(1,d));
-st.px=Math.max(26,Math.min(W-26,st.px+d*280*dt));
 const bo=(keys[' ']||btn)&&st.sta>0;st.boost=!!bo;
 st.alt+=(st.sta>20?40:26)*(st.slow>0?.5:1)*(bo?1.8:1)*dt;
+const B=bounds();st.px=Math.max(B[0],Math.min(B[1],st.px+d*280*dt));
 st.sta-=3.5*(bo?2:1)*dt;st.inv-=dt;st.mt-=dt;st.slow-=dt;
 st.t-=dt;
-if(st.t<=0){st.t=Math.max(.45,.85-st.alt/7000);spawn()}
-const v=(160+st.alt/24)*(bo?1.35:1);
+if(st.t<=0){st.t=st.alt>2700?.7:Math.max(.45,.85-st.alt/7000);if(st.alt<3050)spawn()}
+const v=(160+st.alt/24)*(bo?1.35:1),S=st.alt*PXM;
 st.obj=st.obj.filter(o=>{
 o.y+=v*dt;o.a+=o.sp*dt;
+const u=S+PY-o.y;o.x=cxAt(u)+o.f*half(u/PXM);
 if(Math.hypot(o.x-st.px,o.y-PY)<o.r+10){
 if(o.k==='w'){st.sta=Math.min(100,st.sta+30);toast('+ Nước, hồi sức!')}
 else if(o.k==='p'){st.slow=2;st.sta-=5;toast('Dính phân! Bị chậm lại')}
@@ -60,21 +65,29 @@ if(st.alt>=GOAL){st.alt=GOAL;finish(true,'')}
 else if(st.hp<=0)finish(false,'Bạn bị đá lăn đánh gục.');
 else if(st.sta<=0)finish(false,'Bạn đã kiệt sức.');
 }
+/* Màu địa hình theo độ cao: [độ cao, màu hai bên, màu mặt đường] */
+const KF=[[0,[60,130,60],[140,122,84]],[1900,[60,130,60],[140,122,84]],[2100,[36,88,66],[98,94,68]],[2550,[36,88,66],[98,94,68]],[2750,[104,148,66],[152,140,94]],[3030,[104,148,66],[152,140,94]],[3070,[98,98,102],[150,142,130]],[4000,[98,98,102],[150,142,130]]];
+function terr(a){let i=0;while(i<KF.length-2&&a>KF[i+1][0])i++;const A=KF[i],B=KF[i+1],t=Math.max(0,Math.min(1,(a-A[0])/(B[0]-A[0])));return[1,2].map(j=>'rgb('+A[j].map((v,k)=>Math.round(v+(B[j][k]-v)*t)).join()+')')}
+const R=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+function bush(X,Y,h){x.fillStyle='#2a6431';x.beginPath();x.arc(X,Y,9+h*8,0,7);x.fill();x.fillStyle='#3f8a45';x.beginPath();x.arc(X-4,Y-4,6+h*4,0,7);x.fill();x.fillStyle='#e9d36a';x.beginPath();x.arc(X+5,Y-2,1.8,0,7);x.fill()}
+function moss(X,Y,h){x.fillStyle='#3b3226';x.fillRect(X-3,Y-14-h*22,6,30+h*22);x.fillStyle='#5f9a58';x.fillRect(X-3,Y-10-h*22,3,22+h*14);x.fillStyle='#476c52';x.beginPath();x.ellipse(X+4,Y+8,14,9,0,0,7);x.fill();x.fillStyle='#78ad69';x.beginPath();x.ellipse(X+3,Y+4,10,5,0,0,7);x.fill()}
+function bamboo(X,Y,h){for(let k=0;k<3;k++){const sx=X+k*7-7,ht=34+h*34+k*5;x.fillStyle=k==1?'#a9c95a':'#8fb04c';x.fillRect(sx-2,Y-ht/2,4,ht);x.fillStyle='#5f7d2f';for(let n=0;n<ht;n+=13)x.fillRect(sx-2,Y-ht/2+n,4,1.5);x.fillStyle='#b9d96a';x.beginPath();x.ellipse(sx+4,Y-ht/2+3,6,2,.5,0,7);x.fill()}}
+function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function rock(o){
-const R=o.r;
-x.fillStyle='#0004';x.beginPath();x.ellipse(o.x+3,o.y+R*.8,R*.9,R*.35,0,0,7);x.fill();
+const Rr=o.r;
+x.fillStyle='#0004';x.beginPath();x.ellipse(o.x+3,o.y+Rr*.8,Rr*.9,Rr*.35,0,0,7);x.fill();
 x.beginPath();
-o.pts.forEach((p,i)=>{const a=p[0]+o.a,px=o.x+Math.cos(a)*R*p[1]*1.15,py=o.y+Math.sin(a)*R*p[1];i?x.lineTo(px,py):x.moveTo(px,py)});
+o.pts.forEach((p,i)=>{const a=p[0]+o.a,px=o.x+Math.cos(a)*Rr*p[1]*1.15,py=o.y+Math.sin(a)*Rr*p[1];i?x.lineTo(px,py):x.moveTo(px,py)});
 x.closePath();
-const g=x.createRadialGradient(o.x-R*.4,o.y-R*.45,1,o.x,o.y,R*1.35);
+const g=x.createRadialGradient(o.x-Rr*.4,o.y-Rr*.45,1,o.x,o.y,Rr*1.35);
 g.addColorStop(0,'#c4bfb4');g.addColorStop(.5,'#85817a');g.addColorStop(1,'#43403b');
 x.fillStyle=g;x.fill();x.lineWidth=1.6;x.strokeStyle='#26241f';x.stroke();
 x.save();x.translate(o.x,o.y);x.rotate(o.a);x.strokeStyle='#2f2d29';x.lineWidth=1;x.beginPath();
-x.moveTo(-R*.4,-R*.15);x.lineTo(-R*.05,R*.1);x.lineTo(R*.3,R*.02);x.moveTo(-R*.05,R*.1);x.lineTo(-R*.1,R*.5);x.stroke();
-x.fillStyle='#a39d92';x.beginPath();x.arc(R*.28,-R*.3,R*.14,0,7);x.fill();x.restore();
+x.moveTo(-Rr*.4,-Rr*.15);x.lineTo(-Rr*.05,Rr*.1);x.lineTo(Rr*.3,Rr*.02);x.moveTo(-Rr*.05,Rr*.1);x.lineTo(-Rr*.1,Rr*.5);x.stroke();
+x.fillStyle='#a39d92';x.beginPath();x.arc(Rr*.28,-Rr*.3,Rr*.14,0,7);x.fill();x.restore();
 }
 function poop(o){
-x.save();x.translate(o.x,o.y);
+x.save();x.translate(o.x,o.y);x.scale(o.sc,o.sc);
 x.fillStyle='#0004';x.beginPath();x.ellipse(2,12,16,4,0,0,7);x.fill();
 const b=['#5e3517','#6f4220','#80512a'];
 [[0,7,15,8],[0,-1,11,7],[0,-8,7,6]].forEach((e,i)=>{x.fillStyle=b[i];x.beginPath();x.ellipse(e[0],e[1],e[2],e[3],0,0,7);x.fill()});
@@ -85,25 +98,50 @@ x.fillStyle='#fff';x.beginPath();x.arc(-3,-1,2.4,0,7);x.fill();x.beginPath();x.a
 x.fillStyle='#000';x.beginPath();x.arc(-3,-1,1,0,7);x.fill();x.beginPath();x.arc(3,-1,1,0,7);x.fill();
 x.restore();
 }
+function pyramid(yA,yB){
+const m=W/2;
+x.fillStyle='#bdb8b0';x.beginPath();x.moveTo(m,yA);x.lineTo(m-175,yB);x.lineTo(m,yB);x.fill();
+x.fillStyle='#7d7a75';x.beginPath();x.moveTo(m,yA);x.lineTo(m+175,yB);x.lineTo(m,yB);x.fill();
+x.strokeStyle='#5d5a56';x.lineWidth=1;x.beginPath();
+for(const f of [.3,.55,.8]){const y=yA+(yB-yA)*f,w=175*f;x.moveTo(m-w*.9,y+8);x.lineTo(m-w*.5,y);x.moveTo(m+w*.4,y+6);x.lineTo(m+w*.85,y+14)}x.stroke();
+x.fillStyle='#d9cfbd';x.beginPath();x.moveTo(m,yA);x.lineTo(m+52,yB);x.lineTo(m-52,yB);x.fill();
+x.strokeStyle='#e9e5dc';x.lineWidth=3;x.beginPath();x.moveTo(m,yA+2);x.lineTo(m,yA-26);x.stroke();
+x.fillStyle='#d62f2f';x.fillRect(m,yA-26,18,12);x.fillStyle='#ffd23f';x.beginPath();x.arc(m+9,yA-20,3,0,7);x.fill();
+}
 function draw(){
-const t=Math.min(1,st.alt/GOAL),g=x.createLinearGradient(0,0,0,H);
-g.addColorStop(0,'hsl(205,65%,'+(30+45*t)+'%)');g.addColorStop(1,'hsl('+(150-40*t)+',45%,'+(22+30*t)+'%)');
+const S=st.alt*PXM,t=Math.min(1,st.alt/GOAL),yB=PY+(st.alt-3060)*PXM,yA=PY-(GOAL-st.alt)*PXM;
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'hsl(205,65%,'+(48+22*t)+'%)');g.addColorStop(1,'hsl(205,70%,80%)');
 x.fillStyle=g;x.fillRect(0,0,W,H);
-x.fillStyle='#fff';x.globalAlpha=.35*t;
-for(let i=0;i<7;i++){const cx=(i*97+30)%W,cy=((i*131+st.alt*3)%(H+80))-40;x.beginPath();x.ellipse(cx,cy,50,16,0,0,7);x.fill()}
-x.globalAlpha=1;x.fillStyle='#1b2a26';
-for(const s of [0,1]){x.beginPath();for(let y=0;y<=H;y+=10){const e=16+12*Math.sin((y-st.alt*2)/38+s*2);const px=s?W-e:e;y?x.lineTo(px,y):x.moveTo(px,y)}x.lineTo(s?W:0,H);x.lineTo(s?W:0,0);x.fill()}
+for(let y=Math.max(0,Math.ceil(yB/4)*4);y<H;y+=4){
+const u=S+PY-y,a=u/PXM,h=half(a),cx=cxAt(u),cl=terr(a);
+x.fillStyle=cl[0];x.fillRect(0,y,W,4);x.fillStyle=cl[1];x.fillRect(cx-h,y,2*h,4);x.fillStyle='#0003';x.fillRect(cx-h-2,y,3,4);x.fillRect(cx+h-1,y,3,4)}
+for(let j=Math.floor((S+PY-H-40)/40);j<=Math.ceil((S+PY+40)/40);j++){
+const u=j*40,y=S+PY-u,a=u/PXM;if(a>3055||a<-40)continue;
+const h=half(a),cx=cxAt(u);
+x.fillStyle='#0002';x.beginPath();x.ellipse(cx+(R(j+9)-.5)*1.8*h,y,3+R(j)*3,2,0,0,7);x.fill();
+for(let s=0;s<2;s++){
+const e=s?cx+h:cx-h,room=s?W-8-e:e-8;if(room<4)continue;
+const hh=R(j*2+s),X=s?e+4+hh*(room-4):e-4-hh*(room-4),k=a+(R(j*7+s)-.5)*150,h2=R(j*5+s);
+if(k<1975)bush(X,y,h2);else if(k<2575)moss(X,y,h2);else bamboo(X,y,h2)}}
+if(yA<H)pyramid(yA,yB);
+x.fillStyle='#fff';x.globalAlpha=.3*Math.max(0,Math.min(1,(st.alt-1500)/1500));
+for(let i=0;i<5;i++){const cx=(i*131+30)%W,cy=((i*151+S*.6)%(H+80))-40;x.beginPath();x.ellipse(cx,cy,56,14,0,0,7);x.fill()}
+x.globalAlpha=1;
 if(st.boost&&st.run){x.strokeStyle='#fff';x.globalAlpha=.28;x.lineWidth=2;for(let i=0;i<12;i++){const lx=(i*53+20)%W,ly=(i*97+st.time*1100)%H;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx,ly+34);x.stroke()}x.globalAlpha=1}
 for(const o of st.obj){
 if(o.k==='w'){x.fillStyle='#4aa8ff';x.fillRect(o.x-6,o.y-12,12,22);x.fillStyle='#fff';x.fillRect(o.x-4,o.y-16,8,5)}
 else if(o.k==='p')poop(o);else rock(o)}
 if(!(st.inv>0&&Math.floor(st.inv*10)%2)){
-const s=Math.sin(st.time*(st.boost?18:10))*4;
-x.fillStyle='#2f6f4f';x.fillRect(st.px+2,PY-12,12,22);
-x.fillStyle=st.slow>0?'#a46b3a':'#e8744f';x.fillRect(st.px-9,PY-10,18,22);
-x.fillStyle='#2b3a55';x.fillRect(st.px-8,PY+12,6,12+s);x.fillRect(st.px+2,PY+12,6,12-s);
-x.fillStyle='#f1c9a5';x.beginPath();x.arc(st.px,PY-18,8,0,7);x.fill();
-x.fillStyle='#f4b942';x.fillRect(st.px-9,PY-27,18,6)}
+const s=Math.sin(st.time*(st.boost?18:10))*4,P=st.px;
+x.fillStyle=st.slow>0?'#7a4a22':'#2b3a55';x.fillRect(P-8,PY+14,6,10+s);x.fillRect(P+2,PY+14,6,10-s);
+x.fillStyle='#e8744f';x.fillRect(P-17,PY-20,6,14);x.fillRect(P+11,PY-20,6,14);
+x.fillStyle='#f1c9a5';x.beginPath();x.arc(P-14,PY-5,3,0,7);x.fill();x.beginPath();x.arc(P+14,PY-5,3,0,7);x.fill();
+x.fillStyle='#2f6f4f';rr(P-14,PY-22,28,38,6);x.fill();
+x.fillStyle='#25583f';rr(P-11,PY+3,22,11,4);x.fill();
+x.fillStyle='#1d3f2d';x.fillRect(P-10,PY-18,3,26);x.fillRect(P+7,PY-18,3,26);
+x.fillStyle='#e0584a';rr(P-16,PY-31,32,10,5);x.fill();x.fillStyle='#b84036';x.fillRect(P-6,PY-31,2,10);x.fillRect(P+4,PY-31,2,10);
+x.fillStyle='#f1c9a5';x.beginPath();x.arc(P,PY-34,7,0,7);x.fill();
+x.fillStyle='#f4b942';x.fillRect(P-9,PY-44,18,6);x.fillRect(P-11,PY-39,22,2)}
 x.fillStyle='#000a';x.fillRect(0,0,W,40);
 x.fillStyle='#fff';x.font='bold 15px system-ui,sans-serif';x.textAlign='left';
 x.fillText('⛰ '+Math.floor(st.alt)+' / '+GOAL+' m'+(st.boost&&st.run?' ⚡':''),10,25);
