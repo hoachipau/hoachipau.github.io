@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bản đồ các đỉnh núi – Trekking Việt Nam</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="data.js"></script><style>#map{height:70vh;min-height:420px;border-radius:14px;background:#12302b}.leaflet-popup-content a{color:#0b5;font-weight:700}</style></head><body><div id="h"></div><main>
+<h1>Bản đồ các đỉnh núi</h1><p class="sub">Bấm vào một điểm để xem tóm tắt và mở trang chi tiết. Vị trí một số đỉnh chỉ là gần đúng.</p><div id="map"></div>
+<p class="foot">Bản đồ nền © OpenStreetMap contributors. Tọa độ của Fansipan, Pu Si Lung và Ngọc Linh theo Wikipedia; các đỉnh còn lại là vị trí xấp xỉ, không dùng để định vị khi đi rừng. Hãy dùng bản đồ ngoại tuyến và người dẫn đường.</p></main>
+<script>
+document.getElementById('h').innerHTML=head();document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
+const map=L.map('map').setView([17,107],5);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const mk={};M.forEach(o=>{const m=L.circleMarker([o.lat,o.lng],{radius:9,color:'#fff',weight:2,fillColor:LV[o.lv][1],fillOpacity:.95}).addTo(map);
+m.bindPopup('<b>'+o.n+'</b> ('+o.h+')<br>'+o.r+'<br>'+LV[o.lv][0]+' · '+o.d+'<br><a href="dinh.html#'+o.id+'">Xem chi tiết →</a>');mk[o.id]=m});
+const id=location.hash.slice(1);if(mk[id]){const o=M.find(x=>x.id===id);map.setView([o.lat,o.lng],9);mk[id].openPopup()}else map.fitBounds(M.map(o=>[o.lat,o.lng]),{padding:[30,30]});
+</script></body></html>
