@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game leo núi Fansipan</title><meta name="description" content="Trò chơi leo núi: đi qua cỏ bụi, rừng rêu, rừng trúc, tránh đá và phân trên đường hẹp, giữ Space để tăng tốc và chạm đỉnh chóp Fansipan 3.143 m."><style>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game leo núi</title><meta name="description" content="Trò chơi leo núi: đi qua cỏ bụi, rừng rêu, rừng trúc, tránh đá và phân trên đường hẹp, giữ Space để tăng tốc và chạm đỉnh chóp Fansipan 3.143 m."><style>
 :root{--bg:#0b1d1a;--card:#12302b;--ink:#eef6f3;--mut:#a8c2ba;--acc:#f4b942}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--acc)}
 header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.2rem;flex-wrap:wrap;gap:.5rem}header a{text-decoration:none}
@@ -8,21 +8,35 @@ canvas{width:min(100%,400px);height:auto;border-radius:16px;display:block;margin
 .tip{background:var(--card);border-radius:14px;padding:.9rem 1.1rem;text-align:left;margin-top:1rem}
 </style></head><body>
 <header><b>⛰️ Trekking Việt Nam</b><a href="./">← Về trang chủ</a></header>
-<main><h1>Chinh phục Fansipan</h1><p>Leo từ chân núi lên đỉnh chóp 3.143 m. Tránh đá lăn và bãi phân, nhặt chai nước để giữ sức.</p>
+<main><h1 id="t1">Chinh phục Fansipan</h1><p id="d1"></p><div id="lv"></div>
 <canvas id="c" width="360" height="560" aria-label="Màn hình trò chơi leo núi"></canvas>
 <button id="b" type="button">⚡ Giữ để tăng tốc</button>
 <p><b>Điều khiển:</b> phím ← → hoặc A / D để di chuyển, <b>giữ Space</b> để tăng tốc (tốn thể lực gấp đôi). Trên điện thoại, chạm giữ nửa trái hoặc nửa phải màn hình và giữ nút tăng tốc. Nhấn Space hoặc chạm để bắt đầu.</p>
-<div class="tip"><b>Hành trình:</b> dưới 2.000 m là đường rộng giữa cỏ bụi, sau đó là rừng rêu rồi rừng trúc, đường càng lên cao càng hẹp, gần đỉnh chỉ vừa hai người tránh nhau. <b>Luật chơi:</b> đá lăn làm mất 1 tim. Dính bãi phân thì bị chậm lại 2 giây và mất chút thể lực. Chai nước hồi 30 thể lực. Mẹo thực tế: khi leo núi thật, hãy uống nước đều và giữ nhịp đi ổn định. Xem thêm phần <a href="./#chuanbi">chuẩn bị</a> trên trang chủ.</div></main>
+<div class="tip"><b>Chọn màn:</b> mỗi đỉnh có địa hình, độ rộng đường và độ khó riêng (Putaleng khó nhất, Núi Bà Đen dễ nhất). <b>Luật chơi:</b> đá lăn làm mất 1 tim. Dính bãi phân thì bị chậm lại 2 giây và mất chút thể lực. Chai nước hồi 30 thể lực. Mẹo thực tế: khi leo núi thật, hãy uống nước đều và giữ nhịp đi ổn định. Xem thêm phần <a href="./#chuanbi">chuẩn bị</a> trên trang chủ.</div></main>
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d'),W=360,H=560,GOAL=3143,PY=470,PXM=5;
-const zones=[[0,'Chân núi: cỏ bụi'],[2000,'Rừng rêu'],[2600,'Rừng trúc'],[3050,'Đỉnh chóp!']];
+const c=document.getElementById('c'),x=c.getContext('2d');
+const FK=[[0,[60,130,60],[140,122,84]],[1900,[60,130,60],[140,122,84]],[2100,[36,88,66],[98,94,68]],[2550,[36,88,66],[98,94,68]],[2750,[104,148,66],[152,140,94]],[3030,[104,148,66],[152,140,94]],[3070,[98,98,102],[150,142,130]],[4000,[98,98,102],[150,142,130]]];
+const LVS={
+fansipan:{n:'Fansipan',g:3143,wn:52,df:1,pk:'p',veg:['bush','moss','bamboo'],kf:FK,z:['Chân núi: cỏ bụi','Rừng rêu','Rừng trúc','Đỉnh chóp!'],d:'Leo từ chân núi lên đỉnh chóp 3.143 m. Dưới 2.000 m là đường rộng giữa cỏ bụi, sau đó là rừng rêu rồi rừng trúc, đường càng lên cao càng hẹp.'},
+putaleng:{n:'Putaleng',g:3049,wn:42,df:1.25,pk:'p',veg:['moss','moss','bamboo'],kf:[[0,[40,96,58],[120,108,78]],[2100,[36,88,66],[98,94,68]],[2750,[104,148,66],[152,140,94]],[3030,[104,148,66],[152,140,94]],[3070,[98,98,102],[150,142,130]],[4000,[98,98,102],[150,142,130]]],z:['Rừng già','Rừng rêu','Rừng trúc','Đỉnh Putaleng!'],d:'Cung rất khó: đường hẹp ngay từ sớm, nhiều đá, rừng rêu rồi rừng trúc dày. Lên tới 3.049 m.'},
+taxua:{n:'Tà Xùa',g:2865,wn:68,df:1,pk:'d',veg:['bush','bush','bush'],kf:[[0,[96,146,72],[156,134,92]],[2000,[126,152,78],[164,146,100]],[2800,[150,156,84],[170,150,104]],[3070,[120,126,110],[160,150,130]],[4000,[120,126,110],[160,150,130]]],z:['Đồi chè và cỏ','Thảo nguyên','Sống lưng khủng long','Đỉnh Tà Xùa!'],d:'Săn mây trên đồi cỏ và thảo nguyên. Sống lưng khủng long rất hẹp, tránh đá và phân để lên đỉnh 2.865 m.'},
+ngoclinh:{n:'Ngọc Linh',g:2598,wn:56,df:1.1,pk:'d',veg:['moss','moss','moss'],kf:[[0,[34,92,60],[104,96,66]],[2000,[28,76,58],[92,88,62]],[3070,[30,74,58],[92,88,62]],[4000,[30,74,58],[92,88,62]]],z:['Rừng thấp','Rừng rêu','Rừng sâu','Đỉnh Ngọc Linh!'],d:'Rừng rêu dày, đường trơn và hẹp. Hãy giữ sức để lên đỉnh 2.598 m.'},
+tanang:{n:'Tà Năng',g:1160,wn:100,df:.8,pk:'d',veg:['pine','bush','pine'],kf:[[0,[150,160,84],[176,146,94]],[2000,[172,160,82],[180,148,96]],[3070,[120,140,76],[170,146,98]],[4000,[120,140,76],[170,146,98]]],z:['Rừng thông','Đồi cỏ vàng','Đồi hai cây thông','Đỉnh Tà Năng!'],d:'Cung trekking đẹp nhất Việt Nam: đồi cỏ, rừng thông, đường khá rộng. Chạm đỉnh Tà Năng 1.160 m.'},
+badien:{n:'Núi Bà Đen',g:986,wn:118,df:.7,pk:'d',veg:['bush','pine','bush'],kf:[[0,[56,126,62],[150,130,90]],[2000,[50,116,58],[146,126,88]],[3070,[110,120,100],[160,148,128]],[4000,[110,120,100],[160,148,128]]],z:['Chân núi','Rừng thưa','Gần chùa','Đỉnh Bà Đen!'],d:'Màn dễ cho người mới: đường rộng, ít chướng ngại, lên đỉnh 986 m.'}
+};
+const LID=(new URLSearchParams(location.search).get('m')||'fansipan'),L=LVS[LID]||LVS.fansipan,GOAL=L.g,SC=3143/GOAL,PK=GOAL*3060/3143;
+const W=360,H=560,PY=470,PXM=5,zones=[0,2000,2600,3050].map((v,i)=>[v/SC,L.z[i]]);
+const ek=a=>a*SC;
+document.title='Game leo núi '+L.n;document.getElementById('t1').textContent='Chinh phục '+L.n;document.getElementById('d1').textContent=L.d+' Tránh đá lăn và bãi phân, nhặt chai nước để giữ sức.';
+document.getElementById('lv').innerHTML=Object.keys(LVS).map(k=>'<a href="?m='+k+'" style="display:inline-block;margin:.2rem;padding:.3rem .8rem;border-radius:999px;text-decoration:none;'+(k===LID?'background:#f4b942;color:#2a1d00':'background:#12302b;color:#eef6f3;border:1px solid #2c5a51')+'">'+LVS[k].n+'</a>').join('');
+const BK=LID==='fansipan'?'best':'best_'+LID,BT=LID==='fansipan'?'bestT':'bestT_'+LID;
 let st,keys={},ptr=0,btn=0,best=0,bestT=0,last=0;
-try{best=+localStorage.getItem('best')||0;bestT=+localStorage.getItem('bestT')||0}catch(e){}
+try{best=+localStorage.getItem(BK)||0;bestT=+localStorage.getItem(BT)||0}catch(e){}
 function reset(){st={alt:0,px:W/2,hp:3,sta:100,obj:[],t:0,inv:0,slow:0,boost:false,run:false,over:false,win:false,why:'',msg:'',mt:0,time:0,z:0}}
 reset();
 function start(){reset();st.run=true;toast('Bắt đầu: '+zones[0][1])}
 function toast(s){st.msg=s;st.mt=2.2}
-function save(){try{localStorage.setItem('best',best);localStorage.setItem('bestT',bestT)}catch(e){}}
+function save(){try{localStorage.setItem(BK,best);localStorage.setItem(BT,bestT)}catch(e){}}
 function finish(win,why){st.run=false;st.over=true;st.win=win;st.why=why;best=Math.max(best,Math.floor(st.alt));if(win&&(!bestT||st.time<bestT))bestT=st.time;save()}
 addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=1;if((e.key===' '||e.key==='Enter')&&!st.run&&!e.repeat)start()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
@@ -32,8 +46,8 @@ const bb=document.getElementById('b');
 bb.addEventListener('pointerdown',e=>{e.preventDefault();btn=1;if(!st.run)start()});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>bb.addEventListener(n,()=>btn=0));
 /* Địa hình: nửa bề rộng đường theo độ cao, tâm đường uốn lượn */
-function half(a){if(a<1900)return 150;if(a<2800)return 150-(a-1900)/900*98;if(a<3060)return 52;if(a<GOAL)return 52*(1-(a-3060)/(GOAL-3060));return 0}
-function cxAt(u){const a=u/PXM,k=Math.max(0,Math.min(1,(3040-a)/200));return W/2+(Math.sin(u/420)*28+Math.sin(u/170)*10)*k}
+function half(a){a=ek(a);const N=L.wn;if(a<1900)return 150;if(a<2800)return 150-(a-1900)/900*(150-N);if(a<3060)return N;if(a<3143)return N*(1-(a-3060)/83);return 0}
+function cxAt(u){const a=ek(u/PXM),k=Math.max(0,Math.min(1,(3040-a)/200));return W/2+(Math.sin(u/420)*28+Math.sin(u/170)*10)*k}
 function bounds(){const hh=Math.max(half(st.alt)-15,0),cx=cxAt(st.alt*PXM);return[cx-hh,cx+hh]}
 function spawn(){
 const q=Math.random(),k=q<.22?'w':q<.45?'p':'r',pts=[],a=st.alt+(PY+24)/PXM,sc=Math.max(.6,Math.min(1,(half(a)-40)/110));
@@ -49,8 +63,8 @@ st.alt+=(st.sta>20?40:26)*(st.slow>0?.5:1)*(bo?1.8:1)*dt;
 const B=bounds();st.px=Math.max(B[0],Math.min(B[1],st.px+d*280*dt));
 st.sta-=3.5*(bo?2:1)*dt;st.inv-=dt;st.mt-=dt;st.slow-=dt;
 st.t-=dt;
-if(st.t<=0){st.t=st.alt>2700?.7:Math.max(.45,.85-st.alt/7000);if(st.alt<3050)spawn()}
-const v=(160+st.alt/24)*(bo?1.35:1),S=st.alt*PXM;
+if(st.t<=0){st.t=(ek(st.alt)>2700?.7:Math.max(.45,.85-ek(st.alt)/7000))/L.df;if(ek(st.alt)<3050)spawn()}
+const v=(160+ek(st.alt)/24)*(bo?1.35:1),S=st.alt*PXM;
 st.obj=st.obj.filter(o=>{
 o.y+=v*dt;o.a+=o.sp*dt;
 const u=S+PY-o.y;o.x=cxAt(u)+o.f*half(u/PXM);
@@ -66,12 +80,13 @@ else if(st.hp<=0)finish(false,'Bạn bị đá lăn đánh gục.');
 else if(st.sta<=0)finish(false,'Bạn đã kiệt sức.');
 }
 /* Màu địa hình theo độ cao: [độ cao, màu hai bên, màu mặt đường] */
-const KF=[[0,[60,130,60],[140,122,84]],[1900,[60,130,60],[140,122,84]],[2100,[36,88,66],[98,94,68]],[2550,[36,88,66],[98,94,68]],[2750,[104,148,66],[152,140,94]],[3030,[104,148,66],[152,140,94]],[3070,[98,98,102],[150,142,130]],[4000,[98,98,102],[150,142,130]]];
-function terr(a){let i=0;while(i<KF.length-2&&a>KF[i+1][0])i++;const A=KF[i],B=KF[i+1],t=Math.max(0,Math.min(1,(a-A[0])/(B[0]-A[0])));return[1,2].map(j=>'rgb('+A[j].map((v,k)=>Math.round(v+(B[j][k]-v)*t)).join()+')')}
+const KF=L.kf;
+function terr(a){a=ek(a);let i=0;while(i<KF.length-2&&a>KF[i+1][0])i++;const A=KF[i],B=KF[i+1],t=Math.max(0,Math.min(1,(a-A[0])/(B[0]-A[0])));return[1,2].map(j=>'rgb('+A[j].map((v,k)=>Math.round(v+(B[j][k]-v)*t)).join()+')')}
 const R=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
 function bush(X,Y,h){x.fillStyle='#2a6431';x.beginPath();x.arc(X,Y,9+h*8,0,7);x.fill();x.fillStyle='#3f8a45';x.beginPath();x.arc(X-4,Y-4,6+h*4,0,7);x.fill();x.fillStyle='#e9d36a';x.beginPath();x.arc(X+5,Y-2,1.8,0,7);x.fill()}
 function moss(X,Y,h){x.fillStyle='#3b3226';x.fillRect(X-3,Y-14-h*22,6,30+h*22);x.fillStyle='#5f9a58';x.fillRect(X-3,Y-10-h*22,3,22+h*14);x.fillStyle='#476c52';x.beginPath();x.ellipse(X+4,Y+8,14,9,0,0,7);x.fill();x.fillStyle='#78ad69';x.beginPath();x.ellipse(X+3,Y+4,10,5,0,0,7);x.fill()}
 function bamboo(X,Y,h){for(let k=0;k<3;k++){const sx=X+k*7-7,ht=34+h*34+k*5;x.fillStyle=k==1?'#a9c95a':'#8fb04c';x.fillRect(sx-2,Y-ht/2,4,ht);x.fillStyle='#5f7d2f';for(let n=0;n<ht;n+=13)x.fillRect(sx-2,Y-ht/2+n,4,1.5);x.fillStyle='#b9d96a';x.beginPath();x.ellipse(sx+4,Y-ht/2+3,6,2,.5,0,7);x.fill()}}
+function pine(X,Y,h){x.fillStyle='#4a3a26';x.fillRect(X-2,Y,4,14);x.fillStyle='#2d6a3e';for(let k=0;k<3;k++){x.beginPath();x.moveTo(X,Y-26-h*14+k*13);x.lineTo(X-10-k*3,Y-4+k*7);x.lineTo(X+10+k*3,Y-4+k*7);x.fill()}}
 function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function rock(o){
 const Rr=o.r;
@@ -98,6 +113,7 @@ x.fillStyle='#fff';x.beginPath();x.arc(-3,-1,2.4,0,7);x.fill();x.beginPath();x.a
 x.fillStyle='#000';x.beginPath();x.arc(-3,-1,1,0,7);x.fill();x.beginPath();x.arc(3,-1,1,0,7);x.fill();
 x.restore();
 }
+function dome(yA,yB){const m=W/2;x.fillStyle='#8a9a74';x.beginPath();x.moveTo(m-210,yB+4);x.quadraticCurveTo(m-120,yA-2,m,yA);x.quadraticCurveTo(m+120,yA-2,m+210,yB+4);x.fill();x.fillStyle='#a9b88a';x.beginPath();x.moveTo(m-150,yB+4);x.quadraticCurveTo(m-70,yA+10,m,yA);x.quadraticCurveTo(m+70,yA+10,m+150,yB+4);x.fill();x.strokeStyle='#e9e5dc';x.lineWidth=3;x.beginPath();x.moveTo(m,yA+2);x.lineTo(m,yA-26);x.stroke();x.fillStyle='#d62f2f';x.fillRect(m,yA-26,18,12);x.fillStyle='#ffd23f';x.beginPath();x.arc(m+9,yA-20,3,0,7);x.fill()}
 function pyramid(yA,yB){
 const m=W/2;
 x.fillStyle='#bdb8b0';x.beginPath();x.moveTo(m,yA);x.lineTo(m-175,yB);x.lineTo(m,yB);x.fill();
@@ -109,22 +125,22 @@ x.strokeStyle='#e9e5dc';x.lineWidth=3;x.beginPath();x.moveTo(m,yA+2);x.lineTo(m,
 x.fillStyle='#d62f2f';x.fillRect(m,yA-26,18,12);x.fillStyle='#ffd23f';x.beginPath();x.arc(m+9,yA-20,3,0,7);x.fill();
 }
 function draw(){
-const S=st.alt*PXM,t=Math.min(1,st.alt/GOAL),yB=PY+(st.alt-3060)*PXM,yA=PY-(GOAL-st.alt)*PXM;
+const S=st.alt*PXM,t=Math.min(1,st.alt/GOAL),yB=PY+(st.alt-PK)*PXM,yA=PY-(GOAL-st.alt)*PXM;
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'hsl(205,65%,'+(48+22*t)+'%)');g.addColorStop(1,'hsl(205,70%,80%)');
 x.fillStyle=g;x.fillRect(0,0,W,H);
 for(let y=Math.max(0,Math.ceil(yB/4)*4);y<H;y+=4){
 const u=S+PY-y,a=u/PXM,h=half(a),cx=cxAt(u),cl=terr(a);
 x.fillStyle=cl[0];x.fillRect(0,y,W,4);x.fillStyle=cl[1];x.fillRect(cx-h,y,2*h,4);x.fillStyle='#0003';x.fillRect(cx-h-2,y,3,4);x.fillRect(cx+h-1,y,3,4)}
 for(let j=Math.floor((S+PY-H-40)/40);j<=Math.ceil((S+PY+40)/40);j++){
-const u=j*40,y=S+PY-u,a=u/PXM;if(a>3055||a<-40)continue;
+const u=j*40,y=S+PY-u,a=u/PXM;if(ek(a)>3055||a<-40)continue;
 const h=half(a),cx=cxAt(u);
 x.fillStyle='#0002';x.beginPath();x.ellipse(cx+(R(j+9)-.5)*1.8*h,y,3+R(j)*3,2,0,0,7);x.fill();
 for(let s=0;s<2;s++){
 const e=s?cx+h:cx-h,room=s?W-8-e:e-8;if(room<4)continue;
-const hh=R(j*2+s),X=s?e+4+hh*(room-4):e-4-hh*(room-4),k=a+(R(j*7+s)-.5)*150,h2=R(j*5+s);
-if(k<1975)bush(X,y,h2);else if(k<2575)moss(X,y,h2);else bamboo(X,y,h2)}}
-if(yA<H)pyramid(yA,yB);
-x.fillStyle='#fff';x.globalAlpha=.3*Math.max(0,Math.min(1,(st.alt-1500)/1500));
+const hh=R(j*2+s),X=s?e+4+hh*(room-4):e-4-hh*(room-4),k=ek(a)+(R(j*7+s)-.5)*150,h2=R(j*5+s),vt=k<1975?L.veg[0]:k<2575?L.veg[1]:L.veg[2];
+({bush:bush,moss:moss,bamboo:bamboo,pine:pine})[vt](X,y,h2)}}
+if(yA<H)(L.pk==='d'?dome:pyramid)(yA,yB);
+x.fillStyle='#fff';x.globalAlpha=.3*Math.max(0,Math.min(1,(ek(st.alt)-1500)/1500));
 for(let i=0;i<5;i++){const cx=(i*131+30)%W,cy=((i*151+S*.6)%(H+80))-40;x.beginPath();x.ellipse(cx,cy,56,14,0,0,7);x.fill()}
 x.globalAlpha=1;
 if(st.boost&&st.run){x.strokeStyle='#fff';x.globalAlpha=.28;x.lineWidth=2;for(let i=0;i<12;i++){const lx=(i*53+20)%W,ly=(i*97+st.time*1100)%H;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx,ly+34);x.stroke()}x.globalAlpha=1}
@@ -151,9 +167,9 @@ if(st.mt>0&&st.run){x.textAlign='center';x.fillStyle='#fff';x.font='bold 17px sy
 if(!st.run){
 x.fillStyle='#000b';x.fillRect(0,0,W,H);x.textAlign='center';x.fillStyle='#fff';
 x.font='bold 26px system-ui,sans-serif';
-if(st.win){x.fillText('Chạm đỉnh Fansipan!',W/2,210);x.font='16px system-ui,sans-serif';x.fillText('3.143 m trong '+st.time.toFixed(1)+' giây',W/2,245)}
+if(st.win){x.fillText('Chạm đỉnh '+L.n+'!',W/2,210);x.font='16px system-ui,sans-serif';x.fillText(GOAL.toLocaleString('vi-VN')+' m trong '+st.time.toFixed(1)+' giây',W/2,245)}
 else if(st.over){x.fillText('Chưa tới đỉnh',W/2,210);x.font='16px system-ui,sans-serif';x.fillText(st.why+' Bạn đạt '+Math.floor(st.alt)+' m.',W/2,245)}
-else{x.fillText('Chinh phục Fansipan',W/2,210);x.font='16px system-ui,sans-serif';x.fillText('Tránh đá và phân, nhặt nước, lên đỉnh 3.143 m',W/2,245)}
+else{x.fillText('Chinh phục '+L.n,W/2,210);x.font='16px system-ui,sans-serif';x.fillText('Tránh đá và phân, nhặt nước, lên đỉnh '+GOAL.toLocaleString('vi-VN')+' m',W/2,245)}
 x.fillStyle='#f4b942';x.font='bold 18px system-ui,sans-serif';x.fillText(st.over?'Chạm hoặc nhấn Space để chơi lại':'Chạm hoặc nhấn Space để bắt đầu',W/2,310);
 x.fillStyle='#a8c2ba';x.font='14px system-ui,sans-serif';
 x.fillText('Kỷ lục độ cao: '+best+' m'+(bestT?' · nhanh nhất '+bestT.toFixed(1)+' s':''),W/2,350)}
