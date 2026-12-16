@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lịch mùa leo núi – Trekking Việt Nam</title><script src="data.js"></script><style>.w{overflow-x:auto}table{border-collapse:separate;border-spacing:3px;width:100%;min-width:760px}th{font-size:.8rem;color:var(--mut);font-weight:600}td.n{background:var(--card);padding:.4rem .7rem;border-radius:8px;white-space:nowrap}td.n a{color:var(--ink);text-decoration:none}td.s{height:2rem;border-radius:6px}.lg span{display:inline-block;padding:.15rem .7rem;border-radius:6px;color:#111;margin-right:.5rem;font-size:.85rem}.f{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.f button{background:var(--card);color:var(--ink);border:1px solid #2c5a51;border-radius:999px;padding:.4rem 1rem;cursor:pointer;font:inherit}.f button.on{background:var(--acc);color:#2a1d00}</style></head><body><div id="h"></div><main>
+<h1>Lịch mùa leo núi</h1><p class="sub">Mỗi dòng là một đỉnh, mỗi cột là một tháng. Chọn tháng để lọc ra các đỉnh nên đi.</p>
+<div class="lg"><span style="background:#5cc08a">Đẹp</span><span style="background:#f4b942">Được</span><span style="background:#ef6a5b88">Nên tránh</span></div>
+<div class="f" id="f"></div><div class="w"><table id="t"></table></div><div id="r"></div>
+<p class="foot">Lịch chỉ mang tính tham khảo, tổng hợp từ các bài báo và hướng dẫn trekking (ví dụ Tà Xùa săn mây khoảng tháng 10–3, Tà Năng cỏ xanh tháng 9–10, Putaleng đỗ quyên khoảng tháng 3). Thời tiết mỗi năm một khác, hãy xem dự báo và hỏi người dẫn đường trước khi đi.</p></main>
+<script>
+document.getElementById('h').innerHTML=head();document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
+const CL=['#ef6a5b88','#f4b942','#5cc08a'];let cur=-1;
+function draw(){document.getElementById('t').innerHTML='<tr><th></th>'+[...Array(12)].map((_,i)=>'<th>T'+(i+1)+'</th>').join('')+'</tr>'+M.map(o=>'<tr><td class="n"><a href="dinh.html#'+o.id+'">'+o.n+'</a></td>'+o.s.map((v,i)=>'<td class="s" style="background:'+CL[v]+(cur>=0&&cur!==i?';opacity:.35':'')+'"></td>').join('')+'</tr>').join('');
+const r=document.getElementById('r');if(cur<0){r.innerHTML='';return}
+const g=M.filter(o=>o.s[cur]===2).map(o=>'<a href="dinh.html#'+o.id+'">'+o.n+'</a>');r.innerHTML='<h2>Tháng '+(cur+1)+': nên đi</h2><p>'+(g.length?g.join(' · '):'Không có đỉnh nào được đánh giá “đẹp” trong tháng này.')+'</p>'}
+const f=document.getElementById('f');f.innerHTML='<button class="on" data-m="-1">Tất cả</button>'+[...Array(12)].map((_,i)=>'<button data-m="'+i+'">Tháng '+(i+1)+'</button>').join('');
+f.onclick=e=>{if(e.target.tagName!=='BUTTON')return;cur=+e.target.dataset.m;[...f.children].forEach(b=>b.classList.toggle('on',b===e.target));draw()};draw();
+</script></body></html>
