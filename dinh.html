@@ -3,8 +3,8 @@
 document.getElementById('h').innerHTML=head();document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
 const el=document.getElementById('m'),CL=['#ef6a5b88','#f4b942','#5cc08a'],LB=['Nên tránh','Được','Đẹp'];
 function bd(l){return '<span class="badge" style="background:'+LV[l][1]+'">'+LV[l][0]+'</span>'}
-function show(){const id=location.hash.slice(1),x=M.find(o=>o.id===id);
-if(!x){document.title='Chi tiết các đỉnh núi – Trekking Việt Nam';el.innerHTML='<h1>Chi tiết các đỉnh núi</h1><p class="sub">Chọn một đỉnh để xem lộ trình, mùa đẹp, giấy phép và chi phí tham khảo.</p><div class="g">'+M.map(o=>'<a class="c" href="#'+o.id+'">'+bd(o.lv)+'<br><b>'+o.n+'</b><div class="h">'+o.h+'</div><small class="sub">'+o.r+' · '+o.d+'</small></a>').join('')+'</div><p class="foot">Thông tin chỉ mang tính tham khảo, hãy kiểm tra điều kiện thực tế, giấy phép và thời tiết trước khi đi.</p>';return}
+function show(){const id=location.hash.slice(1),x=M.find(o=>o.id===id);if(x){location.replace(id+'.html');return}
+if(!x){document.title='Chi tiết các đỉnh núi – Trekking Việt Nam';el.innerHTML='<h1>Chi tiết các đỉnh núi</h1><p class="sub">Chọn một đỉnh để xem lộ trình, mùa đẹp, giấy phép và chi phí tham khảo.</p><div class="g">'+M.map(o=>'<a class="c" href="'+o.id+'.html">'+bd(o.lv)+'<br><b>'+o.n+'</b><div class="h">'+o.h+'</div><small class="sub">'+o.r+' · '+o.d+'</small></a>').join('')+'</div><p class="foot">Thông tin chỉ mang tính tham khảo, hãy kiểm tra điều kiện thực tế, giấy phép và thời tiết trước khi đi.</p>';return}
 document.title=x.n+' – Trekking Việt Nam';
 const mo=x.s.map((v,i)=>'<span style="background:'+CL[v]+'" title="'+LB[v]+'">T'+(i+1)+'</span>').join('');
 el.innerHTML='<p><a href="#">← Tất cả đỉnh núi</a></p><h1>'+x.n+'</h1><p class="sub">'+bd(x.lv)+' · '+x.h+' · '+x.r+'</p>'
