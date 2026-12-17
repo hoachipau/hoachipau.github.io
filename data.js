@@ -63,3 +63,17 @@ cost:"Vé cáp treo và phí vào tham quan tuỳ thời điểm.",note:"Hợp �
 const LV={r:["Rất khó","#ef6a5b"],o:["Khó","#f39c4a"],g:["Dễ – trung bình","#5cc08a"]};
 const CSS=":root{--bg:#0b1d1a;--card:#12302b;--ink:#eef6f3;--mut:#a8c2ba;--acc:#f4b942}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}a{color:var(--acc)}header{background:#0b1d1af2;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:.7rem 1.2rem}header a{color:var(--ink);text-decoration:none;margin-right:1rem}main{max-width:1100px;margin:0 auto;padding:2rem 1.2rem}h1{font-size:2rem;margin:.2rem 0}.sub{color:var(--mut)}.badge{display:inline-block;color:#1a1a1a;font-size:.75rem;font-weight:700;padding:.15rem .6rem;border-radius:999px}.foot{color:var(--mut);font-size:.85rem;border-top:1px solid #2c5a51;margin-top:2rem;padding-top:1rem}";
 function head(){return '<header><b>⛰️ Trekking Việt Nam</b><span><a href="./">Trang chủ</a><a href="dinh.html">Chi tiết đỉnh</a><a href="lich.html">Lịch mùa</a><a href="banco.html">Bản đồ</a></span></header>'}
+function renderPeak(id){
+const x=M.find(o=>o.id===id);if(!x)return;
+document.getElementById('h').innerHTML=head();
+document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'.box{background:var(--card);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.box h3{margin:.2rem 0;color:var(--acc)}.m{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:.5rem 0}.m span{text-align:center;font-size:.75rem;padding:.35rem 0;border-radius:6px;color:#111}</style>');
+const CL=['#ef6a5b88','#f4b942','#5cc08a'],LB=['Nên tránh','Được','Đẹp'];
+const mo=x.s.map((v,i)=>'<span style="background:'+CL[v]+'" title="'+LB[v]+'">T'+(i+1)+'</span>').join('');
+document.getElementById('m').innerHTML='<p><a href="dinh.html">← Tất cả đỉnh núi</a></p><h1>'+x.n+'</h1><p class="sub"><span class="badge" style="background:'+LV[x.lv][1]+'">'+LV[x.lv][0]+'</span> · '+x.h+' · '+x.r+'</p>'
++'<div class="box"><h3>Tổng quan</h3><p>Thời gian: <b>'+x.d+'</b>'+(x.km?'<br>Quãng đường: <b>'+x.km+'</b>':'')+'<br>Mùa nên đi: <b>'+x.best+'</b></p><div class="m">'+mo+'</div><small class="sub">Xanh: đẹp · Vàng: được · Đỏ nhạt: nên tránh (tham khảo)</small></div>'
++'<div class="box"><h3>Lộ trình</h3><ul>'+x.route.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'
++'<div class="box"><h3>Giấy phép</h3><p>'+x.perm+'</p></div>'
++'<div class="box"><h3>Chi phí tham khảo</h3><p>'+x.cost+'</p></div>'
++'<div class="box"><h3>Lưu ý</h3><p>'+x.note+'</p></div>'
++'<p><a href="banco.html#'+x.id+'">🗺️ Xem trên bản đồ</a> · <a href="game.html">🎮 Chơi game leo núi</a></p><p class="foot">Thông tin tổng hợp từ các bài báo và trang du lịch. Giá, giấy phép và đường đi thay đổi theo thời điểm; hãy hỏi người dẫn đường địa phương trước khi đi.</p>';
+}
