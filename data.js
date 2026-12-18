@@ -62,7 +62,7 @@ cost:"Vé cáp treo và phí vào tham quan tuỳ thời điểm.",note:"Hợp �
 ];
 const LV={r:["Rất khó","#ef6a5b"],o:["Khó","#f39c4a"],g:["Dễ – trung bình","#5cc08a"]};
 const CSS=":root{--bg:#0b1d1a;--card:#12302b;--ink:#eef6f3;--mut:#a8c2ba;--acc:#f4b942}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}a{color:var(--acc)}header{background:#0b1d1af2;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:.7rem 1.2rem}header a{color:var(--ink);text-decoration:none;margin-right:1rem}main{max-width:1100px;margin:0 auto;padding:2rem 1.2rem}h1{font-size:2rem;margin:.2rem 0}.sub{color:var(--mut)}.badge{display:inline-block;color:#1a1a1a;font-size:.75rem;font-weight:700;padding:.15rem .6rem;border-radius:999px}.foot{color:var(--mut);font-size:.85rem;border-top:1px solid #2c5a51;margin-top:2rem;padding-top:1rem}";
-function head(){return '<header><b>⛰️ Trekking Việt Nam</b><span><a href="./">Trang chủ</a><a href="dinh.html">Chi tiết đỉnh</a><a href="lich.html">Lịch mùa</a><a href="banco.html">Bản đồ</a><a href=\"chuanbi.html\">Chuẩn bị</a><a href=\"dodung.html\">Đồ cần mang</a><a href=\"faq.html\">Hỏi đáp</a></span></header>'}
+function head(){return '<header><b>⛰️ Trekking Việt Nam</b><span><a href="./">Trang chủ</a><a href="dinh.html">Chi tiết đỉnh</a><a href="lich.html">Lịch mùa</a><a href="banco.html">Bản đồ</a><a href=\"chuanbi.html\">Chuẩn bị</a><a href=\"dodung.html\">Đồ cần mang</a><a href=\"faq.html\">Hỏi đáp</a><a href=\"tinh.html\">Công cụ</a></span></header>'}
 function renderPeak(id){
 const x=M.find(o=>o.id===id);if(!x)return;
 document.getElementById('h').innerHTML=head();
