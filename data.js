@@ -77,3 +77,14 @@ document.getElementById('m').innerHTML='<p><a href="dinh.html">← Tất cả đ
 +'<div class="box"><h3>Lưu ý</h3><p>'+x.note+'</p></div>'
 +'<p><a href="banco.html#'+x.id+'">🗺️ Xem trên bản đồ</a> · <a href="game.html">🎮 Chơi game leo núi</a></p><p class="foot">Thông tin tổng hợp từ các bài báo và trang du lịch. Giá, giấy phép và đường đi thay đổi theo thời điểm; hãy hỏi người dẫn đường địa phương trước khi đi.</p>';
 }
+const COST={
+putaleng:'Tour 2 ngày trọn gói bán trên Expedia khoảng 277 CAD/người (đơn vị Saigonese Trekking House, giá phụ thuộc số người). Chưa gồm chi phí đi lại từ Hà Nội. Giá chỉ để tham khảo, hãy hỏi đơn vị tổ chức.',
+taxua:'Phòng homestay khoảng 400.000–500.000 đồng/phòng/đêm (tùy vị trí, giá theo mia.vn). Có gói 2 ngày 1 đêm từ Hà Nội khoảng 899.000 đồng/người gồm xe limousine khứ hồi và chỗ ở (theo greensm.com, giá có thể đã đổi). Nếu thuê porter, hỏi trực tiếp người địa phương.',
+tananghd:'Tour 2 ngày từ TP.HCM khoảng từ 64 USD/người (theo booktourx.com). Xe khách Sài Gòn – Đức Trọng từ khoảng 200.000 đồng/chiều (theo momo.vn). Giá thay đổi theo mùa và số người.',
+ngoclinh:'Bắt buộc thuê người dẫn đường/porter địa phương (theo summits.com). Thủ tục xin phép thường làm tại Kon Tum (theo mia.vn). Chưa có mức giá rõ ràng, hãy liên hệ UBND xã Ngọc Linh hoặc đơn vị tour.',
+badien:'Vé vào cổng 10.000 đồng/người lớn. Nếu đi cáp treo lên đỉnh, tuyến Vân Sơn khứ hồi 450.000 đồng/người lớn, 350.000 đồng/trẻ em (bảng giá áp dụng 4/5–31/12/2026, theo sunparadiseland.com). Đi bộ lên thì không mất phí cáp treo.',
+laothan:'Porter bản địa từ khoảng 250.000 đồng/ngày. Phòng khách sạn ở TP. Lào Cai khoảng 300.000–600.000 đồng/đêm. Cả chuyến 3 ngày ở Lào Cai khoảng 4 triệu đồng/người (theo vnexpress.net, bài đã cũ, giá nay có thể cao hơn).',
+tachinhu:'Nên đặt chỗ ở lán gần đỉnh sớm vài tuần đến hơn một tháng vào mùa cao điểm tháng 9–11 (theo znews.vn). Cưỡi ngựa trên đỉnh khoảng 50.000 đồng/lượt. Giá porter và lán hỏi trực tiếp chủ lán.',
+kyquansan:'Nên đi cùng porter bản địa ở Bát Xát, Lào Cai (theo sunparadiseland.com). Đoạn đường vào chân núi xấu, có thể thuê xe ôm vào điểm leo. Chưa có mức giá rõ, hãy hỏi porter hoặc đơn vị tour.'
+};
+M.forEach(o=>{if(COST[o.id])o.cost=COST[o.id]});
