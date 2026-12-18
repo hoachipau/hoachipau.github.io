@@ -88,3 +88,4 @@ tachinhu:'Nên đặt chỗ ở lán gần đỉnh sớm vài tuần đến hơn
 kyquansan:'Nên đi cùng porter bản địa ở Bát Xát, Lào Cai (theo sunparadiseland.com). Đoạn đường vào chân núi xấu, có thể thuê xe ôm vào điểm leo. Chưa có mức giá rõ, hãy hỏi porter hoặc đơn vị tour.'
 };
 M.forEach(o=>{if(COST[o.id])o.cost=COST[o.id]});
+document.addEventListener('DOMContentLoaded',function(){if(document.querySelector('a[href^="mailto:"]'))return;var f=document.createElement('footer');f.style.cssText='text-align:center;padding:1.5rem 1rem;opacity:.8;font-size:.9rem';f.innerHTML='📧 Liên hệ: <a href="mailto:thanhdt@live.com">thanhdt@live.com</a>';document.body.appendChild(f)});
