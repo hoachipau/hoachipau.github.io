@@ -5,7 +5,7 @@
 document.getElementById('h').innerHTML=head();document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
 const map=L.map('map').setView([17,107],5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap contributors'}).addTo(map);
-const mk={};M.forEach(o=>{const m=L.circleMarker([o.lat,o.lng],{radius:9,color:'#fff',weight:2,fillColor:LV[o.lv][1],fillOpacity:.95}).addTo(map);
+const mk={};M.filter(o=>o.lat).forEach(o=>{const m=L.circleMarker([o.lat,o.lng],{radius:9,color:'#fff',weight:2,fillColor:LV[o.lv][1],fillOpacity:.95}).addTo(map);
 m.bindPopup('<b>'+o.n+'</b> ('+o.h+')<br>'+o.r+'<br>'+LV[o.lv][0]+' · '+o.d+'<br><a href="dinh.html#'+o.id+'">Xem chi tiết →</a>');mk[o.id]=m});
-const id=location.hash.slice(1);if(mk[id]){const o=M.find(x=>x.id===id);map.setView([o.lat,o.lng],9);mk[id].openPopup()}else map.fitBounds(M.map(o=>[o.lat,o.lng]),{padding:[30,30]});
+const id=location.hash.slice(1);if(mk[id]){const o=M.find(x=>x.id===id);map.setView([o.lat,o.lng],9);mk[id].openPopup()}else map.fitBounds(M.filter(o=>o.lat).map(o=>[o.lat,o.lng]),{padding:[30,30]});
 </script></body></html>
