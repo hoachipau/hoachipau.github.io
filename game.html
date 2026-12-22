@@ -177,3 +177,18 @@ x.fillText('Kỷ lục độ cao: '+best+' m'+(bestT?' · nhanh nhất '+bestT.t
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;update(dt);draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script></body></html>
+<style>.ctl{display:flex;gap:.5rem;justify-content:center;margin:.6rem auto 0;max-width:360px}.ctl button{flex:1;font-size:1.6rem;padding:.7rem 0;border-radius:14px;border:1px solid #ffffff40;background:#12302b;color:#eef6f3;touch-action:none;user-select:none;-webkit-user-select:none}.ctl button:active{background:#f4b942;color:#2a1d00}#snd{position:fixed;right:12px;bottom:12px;z-index:50;font-size:1.3rem;border-radius:999px;border:1px solid #ffffff40;background:#12302bee;color:#eef6f3;width:46px;height:46px;cursor:pointer}</style>
+<script>
+(function(){
+var muted=false;try{muted=localStorage.getItem('g_mute')==='1'}catch(e){}
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,vol,when,f2){var a=ac();if(!a||muted)return;var t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+var S={hit:function(){tone(140,.25,'square',.18,0,60);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}},poop:function(){tone(220,.3,'sawtooth',.08,0,90)},water:function(){tone(880,.09,'sine',.12);tone(1320,.12,'sine',.12,.08)},zone:function(){tone(660,.12,'triangle',.12);tone(990,.18,'triangle',.12,.1)},start:function(){tone(523,.1,'triangle',.12);tone(784,.15,'triangle',.12,.1)},win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.22,'triangle',.14,i*.13)})},lose:function(){[392,330,262].forEach(function(f,i){tone(f,.28,'sine',.14,i*.18)})}};
+if(typeof toast==='function'){var _t=toast;toast=function(s){var x=String(s);if(/đá/i.test(x))S.hit();else if(/phân/i.test(x))S.poop();else if(/nước/i.test(x))S.water();else if(/Đã tới/.test(x))S.zone();else if(/Bắt đầu/.test(x))S.start();return _t.apply(this,arguments)}}
+if(typeof finish==='function'){var _f=finish;finish=function(win){(win?S.win:S.lose)();return _f.apply(this,arguments)}}
+var b=document.createElement('button');b.id='snd';b.type='button';function lab(){b.textContent=muted?'🔇':'🔊';b.title=muted?'Bật âm thanh':'Tắt âm thanh'}lab();b.onclick=function(){muted=!muted;try{localStorage.setItem('g_mute',muted?'1':'0')}catch(e){}lab();if(!muted)S.start()};document.body.appendChild(b);
+var boost=document.getElementById('b');if(boost){var row=document.createElement('div');row.className='ctl';var L=document.createElement('button');L.type='button';L.textContent='◀';L.setAttribute('aria-label','Sang trái');var R=document.createElement('button');R.type='button';R.textContent='▶';R.setAttribute('aria-label','Sang phải');boost.parentNode.insertBefore(row,boost);row.appendChild(L);row.appendChild(boost);row.appendChild(R);boost.style.flex='2';boost.style.fontSize='1rem';
+function hold(el,v){el.addEventListener('pointerdown',function(e){e.preventDefault();ac();try{if(!st.run)start()}catch(x){}try{ptr=v}catch(x){}});['pointerup','pointerleave','pointercancel'].forEach(function(n){el.addEventListener(n,function(){try{if(ptr===v)ptr=0}catch(x){}})})}hold(L,-1);hold(R,1)}
+document.addEventListener('pointerdown',ac,{once:true});document.addEventListener('keydown',ac,{once:true});
+})();
+</script>
