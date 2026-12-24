@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sổ chinh phục đỉnh núi Việt Nam</title><meta name="description" content="Đánh dấu các đỉnh núi Việt Nam bạn đã leo, theo dõi tiến độ và tạo ảnh thành tích."><link rel="canonical" href="https://hoachipau.github.io/sochinhphuc.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Sổ chinh phục đỉnh núi"><meta property="og:url" content="https://hoachipau.github.io/sochinhphuc.html"><script src="data.js"></script><style>.bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}.it{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:var(--card);border-radius:12px;padding:.6rem .9rem;margin:.5rem 0}.it label{flex:1;min-width:13rem;cursor:pointer}.it input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:-3px;margin-right:.5rem}.it small{color:var(--mut)}.it input[type=date]{font:inherit;padding:.2rem .4rem;border-radius:8px;border:1px solid #8886;background:var(--bg);color:var(--ink)}.it.on{outline:2px solid var(--acc)}.bt{background:var(--acc);color:#2a1d00;border:0;border-radius:999px;padding:.6rem 1.2rem;font:inherit;font-weight:700;cursor:pointer}#nm{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid #8886;background:var(--card);color:var(--ink);max-width:100%}#img{max-width:100%;border-radius:14px;display:block;margin:1rem 0}</style></head><body><div id="h"></div><main style="max-width:760px;margin:0 auto;padding:0 1.2rem 3rem"><h1>📒 Sổ chinh phục</h1><p class="sub">Đánh dấu đỉnh bạn đã leo. Dữ liệu chỉ lưu trên trình duyệt của máy này, xoá dữ liệu duyệt web là mất.</p><p id="st" style="font-weight:700"></p><div class="bar"><i id="pg"></i></div><p id="bd"></p><div id="L"></div><h2>Ảnh thành tích</h2><p><input id="nm" maxlength="30" placeholder="Tên của bạn (không bắt buộc)"> <button class="bt" id="mk">Tạo ảnh</button></p><div id="out"></div></main>
+<script>
+document.getElementById('h').innerHTML=head();document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
+(function(){
+var K='so_peaks',D={};try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function hv(o){if(/km|rõ/.test(o.h))return 0;var x=String(o.h).match(/\d\.?\d{3}|\d{3}/);return x?+x[0].replace('.',''):0}
+var P=M.slice().sort(function(a,b){return hv(b)-hv(a)});
+function done(){return P.filter(function(o){return o.id in D})}
+function top1(){return done().filter(hv).sort(function(a,b){return hv(b)-hv(a)})[0]}
+function stats(){var d=done(),n=d.length,t=top1();
+document.getElementById('st').textContent='Đã leo '+n+'/'+P.length+' cung'+(t?' · Cao nhất: '+t.n+' ('+t.h+')':'');
+document.getElementById('pg').style.width=(n/P.length*100)+'%';
+var b=[];if(n>=1)b.push('🥾 Bước chân đầu tiên');if(n>=3)b.push('⛰️ Quen núi');if(n>=8)b.push('🦅 Thợ săn mây');if(d.some(function(o){return hv(o)>=3000}))b.push('🏔️ Câu lạc bộ 3.000 m');if(n===P.length)b.push('👑 Trọn bộ');
+document.getElementById('bd').textContent=b.join('  ·  ')}
+var L=document.getElementById('L');
+P.forEach(function(o){var r=document.createElement('div');r.className='it'+(o.id in D?' on':'');
+r.innerHTML='<label><input type="checkbox"'+(o.id in D?' checked':'')+'><b>'+o.n+'</b> <small>'+o.h+'</small></label><input type="date" aria-label="Ngày leo '+o.n+'"><a href="'+o.id+'.html">Xem</a>';
+var c=r.querySelector('[type=checkbox]'),dt=r.querySelector('[type=date]');dt.value=D[o.id]||'';
+c.onchange=function(){if(c.checked)D[o.id]=dt.value;else{delete D[o.id];dt.value=''}r.classList.toggle('on',c.checked);save();stats()};
+dt.onchange=function(){D[o.id]=dt.value;c.checked=true;r.classList.add('on');save();stats()};L.appendChild(r)});
+document.getElementById('mk').onclick=function(){var d=done(),cv=document.createElement('canvas'),W=1080,H=Math.max(1080,520+Math.ceil(d.length/2)*64);cv.width=W;cv.height=H;var x=cv.getContext('2d'),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#173d52');g.addColorStop(1,'#0b1d1a');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.fillStyle='#1f5247';x.beginPath();x.moveTo(0,H);x.lineTo(0,H-130);x.lineTo(280,H-300);x.lineTo(520,H-120);x.lineTo(760,H-270);x.lineTo(W,H-110);x.lineTo(W,H);x.fill();
+var F='system-ui,sans-serif';x.textAlign='center';x.fillStyle='#eef6f3';x.font='bold 64px '+F;x.fillText('Sổ chinh phục',W/2,120);var nm=document.getElementById('nm').value.trim();if(nm){x.font='40px '+F;x.fillText(nm,W/2,185,W-80)}
+x.fillStyle='#f4b942';x.font='bold 170px '+F;x.fillText(d.length+'/'+P.length,W/2,370);x.fillStyle='#eef6f3';x.font='36px '+F;x.fillText('cung đã leo',W/2,425);
+x.textAlign='left';x.font='34px '+F;d.forEach(function(o,i){x.fillText('✓ '+o.n+(hv(o)?' · '+o.h:''),70+(i%2)*500,510+Math.floor(i/2)*64,460)});
+x.textAlign='center';x.fillStyle='#a8c2ba';x.font='28px '+F;x.fillText('hoachipau.github.io',W/2,H-30);
+var u=cv.toDataURL('image/png');document.getElementById('out').innerHTML='<img id="img" alt="Ảnh thành tích" src="'+u+'"><a class="bt" download="so-chinh-phuc.png" href="'+u+'" style="text-decoration:none">Tải ảnh về</a>'};
+stats();
+})();
+</script></body></html>
