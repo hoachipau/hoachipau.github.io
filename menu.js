@@ -1,5 +1,6 @@
 (function(){
-var G=[['⛰️ Đỉnh núi',[['dinh.html','Chi tiết từng đỉnh'],['lich.html','Lịch mùa'],['banco.html','Bản đồ'],['goiy.html','Đỉnh nào hợp với bạn?'],['sosanh.html','So sánh 2 đỉnh'],['kinhnghiem.html','Bài trải nghiệm']]],
+if(!window.__cb){window.__cb=1;var k=document.createElement('script');k.src='canhbao.js';document.head.appendChild(k)}
+var G=[['⛰️ Đỉnh núi',[['dinh.html','Chi tiết từng đỉnh'],['sochinhphuc.html','Sổ chinh phục'],['lich.html','Lịch mùa'],['banco.html','Bản đồ'],['goiy.html','Đỉnh nào hợp với bạn?'],['sosanh.html','So sánh 2 đỉnh'],['kinhnghiem.html','Bài trải nghiệm']]],
 ['🎒 Chuẩn bị',[['chuanbi.html','Chuẩn bị chi tiết'],['dodung.html','Danh sách đồ'],['tinh.html','Tính chuyến đi'],['lichtrinh.html','Lịch trình, phiếu báo'],['tetduong.html','Đi đâu dịp 1/1']]],
 ['🛟 An toàn',[['antoan.html','An toàn và sơ cứu'],['faq.html','Hỏi đáp'],['thuatngu.html','Thuật ngữ']]],
 ['🎮 Vui chơi',[['game.html','Game leo núi'],['khinhkhicau.html','Khinh khí cầu'],['sinhton.html','Sinh tồn trên núi'],['dovui.html','Đố vui'],['ghep.html','Ghép độ cao'],['thiep.html','Tạo thiệp'],['./#guianh','📷 Gửi ảnh']]]];
