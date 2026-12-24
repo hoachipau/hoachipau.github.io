@@ -125,3 +125,19 @@ note:'Không tách đoàn hoặc rẽ vào đường mòn khác. Ban quản lý 
 f('fansipan',{perm:'Bắt buộc đăng ký, xin giấy phép và đi cùng hướng dẫn viên được cấp phép (Vườn quốc gia Hoàng Liên). Đi theo tour thì công ty lo thủ tục.',cost:'Tour 2 ngày 1 đêm thường khoảng 2,75–2,95 triệu đồng/người (theo các trang du lịch, hãy hỏi lại giá hiện tại).'});
 f('talienson',{route:['Một trong các đỉnh cao của Lai Châu, cảnh quan rộng thoáng, nhiều mây núi.'],perm:'Phải xin phép địa phương trước khi đi (huyện Tam Đường cũ từng cấm các đoàn leo chưa được phép).'});
 })();
+/* Ra soat dot 2, 24/12/2026 */
+(function(){function f(id,o,n){var x=M.filter(function(p){return p.id===id})[0];if(!x)return;for(var k in o)x[k]=o[k];if(n)x.note=x.note+' '+n}
+f('pusilung',{h:'~3.083 m',perm:'Bắt buộc xin giấy phép: làm tại Bộ chỉ huy Bộ đội Biên phòng tỉnh Lai Châu, sau đó trình báo Đồn Biên phòng Pa Vệ Sử. Một đơn vị tour khuyên nộp trước khoảng 30 ngày.'});
+f('tachinhu',{r:'Xã Hạnh Phúc, Lào Cai (Trạm Tấu, Yên Bái cũ)',perm:'Hỏi UBND xã Hạnh Phúc (hoặc xã Ngọc Chiến, Sơn La nếu leo phía đó) và đi cùng porter.'},'Tháng 12/2026 đã có trường hợp mất liên lạc nhiều ngày sau khi mất điện thoại, may mắn được tìm thấy. Hãy đi cùng porter, báo lịch trình cho người thân và đừng chỉ dựa vào điện thoại để định vị.');
+f('ngoclinh',{r:'Quảng Ngãi – Đà Nẵng (Kon Tum – Quảng Nam cũ)',perm:'Rừng đặc dụng được bảo vệ nghiêm ngặt: phải xin phép trước (các trang du lịch khuyên khoảng 15 ngày) và đi cùng người dẫn. Đầu mối làm thủ tục có thể đã đổi sau sáp nhập, hãy hỏi UBND xã và Hạt Kiểm lâm sở tại.',cost:'Chưa có mức giá công khai ổn định, hãy hỏi đơn vị dẫn đường được phép.'},'Một số nguồn ghi độ cao 2.605 m.');
+f('talienson',{r:'Sin Suối Hồ, Lai Châu',route:['Một cung xuất phát từ bản Sin Suối Hồ, dài khoảng 8,88 km lên đỉnh (cung giải leo núi tỉnh Lai Châu tháng 4/2026).','Rừng nguyên sinh, cảnh quan rộng thoáng, nhiều mây núi.'],perm:'Hỏi UBND xã Sin Suối Hồ trước khi đi. Năm 2019 huyện Tam Đường (cũ) từng yêu cầu các đoàn phải được cấp phép.'});
+f('nguchison',{perm:'Hỏi UBND xã Ngũ Chỉ Sơn (đơn vị đã tổ chức giải leo núi tại đây tháng 10/2026) và đi cùng người dẫn đường.'});
+f('lungcung',{r:'Nậm Có, Lào Cai (Mù Cang Chải, Yên Bái cũ)',perm:'Đăng ký với UBND xã và đi cùng porter hoặc đơn vị tour địa phương.',cost:'Tour 2 ngày từ Hà Nội được rao khoảng 2,6–3,6 triệu đồng/người (giá ở nhiều thời điểm khác nhau). Xe ôm vào điểm leo khoảng 300.000–400.000 đồng hai chiều.'});
+f('samu',{},'Quãng đường các nguồn ghi rất khác nhau (từ khoảng 12 km đến 26 km), hãy hỏi porter trước khi lên lịch.');
+f('bidoup',{cost:'Mua tour được Vườn quốc gia cho phép. Tour 2 ngày từ TP.HCM được rao khoảng 3,5–4 triệu đồng/người.'});
+f('langbiang',{perm:'Mua vé tại cổng khu du lịch. Quy định công bố khi mở lại tuyến: leo từ 7h đến 13h, không đi khi trời mưa, đi đúng đường được chỉ dẫn, nên có hướng dẫn viên.',cost:'Vé vào cổng các nguồn ghi khác nhau, khoảng 50.000–155.000 đồng/người lớn. Xe jeep lên đồi Radar khoảng 100.000–150.000 đồng/người. Hãy xem giá tại cổng.'});
+f('chuyangsin',{perm:'Chưa mở cửa chính thức. Ban Quản lý Vườn quốc gia Chư Yang Sin khuyến cáo không trekking tại đây; vào rừng khi chưa được phép có thể bị phạt.'});
+f('chuva',{},'Chưa tìm được nguồn đáng tin để xác minh độ cao, đường đi và thủ tục của đỉnh này.');
+f('taxua',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo cấm hay quy định riêng, nhưng vẫn nên hỏi xã Tà Xùa trước khi leo đỉnh trong rừng.');
+f('tananghd',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo đóng tuyến mới, hãy hỏi đơn vị tour trước khi đi.');
+})();
