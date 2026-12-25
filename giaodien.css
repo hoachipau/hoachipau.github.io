@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap");
+:root{--disp:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;--line:rgba(127,180,160,.22);--ridge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10L14 3l8 4L36 0l13 7 8-4 15 7z'/%3E%3C/svg%3E")}
+html body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='%236fae97' stroke-opacity='.11'%3E%3Cpath d='M300 190c60-10 110 30 104 92s-60 104-124 92-92-66-74-118 46-60 94-66z'/%3E%3Cpath d='M300 140c94-16 172 46 162 144s-94 160-194 142-144-104-116-184 72-90 148-102z'/%3E%3Cpath d='M296 88c130-22 238 64 224 200S390 508 252 484 54 340 92 228 190 106 296 88z'/%3E%3Cpath d='M290 34c168-30 306 82 290 258S412 576 234 544-46 362 4 218 154 58 290 34z'/%3E%3C/svg%3E"),radial-gradient(1100px 600px at 85% -10%,rgba(46,122,103,.38),transparent 60%),radial-gradient(900px 500px at -10% 35%,rgba(35,86,116,.34),transparent 55%);background-attachment:fixed}
+html body h1,html body h2,html body .card h3,html body .box h3{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+html body header{border-bottom:1px solid var(--line);padding-top:.45rem;padding-bottom:.45rem}
+html body header b{font-family:var(--disp);font-size:1.15rem}
+/* dai le */
+html body #noelbar{padding:.3rem .8rem!important;gap:.3rem .5rem!important;font-size:.85rem;line-height:1.4}
+html body #noelbar button,html body #noelbar a{padding:.15rem .7rem!important;font-size:.8rem!important;margin:0!important}
+html body #noelsnow{opacity:.5}
+/* trang chu */
+html body>.hero{position:relative;min-height:min(82vh,720px);padding-bottom:5.5rem}
+html body>.hero::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:56px;background:var(--bg);-webkit-mask:var(--ridge) 0 100%/520px 100% repeat-x;mask:var(--ridge) 0 100%/520px 100% repeat-x}
+html body>.hero h1{font-size:clamp(2.4rem,7.5vw,5rem);max-width:14ch;color:#fff;text-shadow:0 3px 24px #0009}
+html body>.hero p{color:#fff;text-shadow:0 1px 10px #000c}
+html body>.hero .btn{box-shadow:0 8px 22px #0006}
+html body>section>h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+html body>section>h2::after,html body main>h1::after{content:'';display:block;width:84px;height:11px;margin-top:.45rem;background:var(--acc);-webkit-mask:var(--ridge) 0 0/100% 100%;mask:var(--ridge) 0 0/100% 100%}
+html body .stats div{border:1px solid var(--line);border-top:3px solid var(--acc);text-align:center}
+html body .stats b{font-family:var(--disp);font-size:2.1rem;line-height:1.2}
+html body .gal img{transition:filter .2s}html body .gal img:hover{filter:brightness(1.12)}
+html body .filters button{border-color:var(--line)}
+html body #dinh div[style*="flex-wrap"] .btn{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:.9rem;padding:.4rem .9rem;margin:0;box-shadow:none}
+html body #dinh div[style*="flex-wrap"] .btn:hover{border-color:var(--acc);color:var(--acc)}
+html body .cards{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.2rem}
+html body .card{overflow:hidden;border:1px solid var(--line);border-radius:18px}
+html body .card .ph{height:178px!important;margin:-1.2rem -1.2rem .8rem;border-radius:0}
+html body .card h3{font-size:1.35rem}html body .card h3 a{color:var(--ink);text-decoration:none}html body .card h3 a:hover{color:var(--acc);text-decoration:underline}
+html body .card .h{font-family:var(--disp);font-size:2.2rem;padding-bottom:.5rem;border-bottom:1px dashed var(--line)}
+html body .why div,html body .tip,html body .prep fieldset{border-radius:14px;border:1px solid var(--line)}html body .why div{border-left:4px solid var(--red,#ef6a5b)}
+/* trang con */
+html body main>h1{font-size:clamp(1.8rem,5vw,2.7rem);margin-bottom:1rem}
+html body main .hero{border-radius:22px;min-height:min(46vh,380px)!important;box-shadow:0 18px 40px #0006;border:1px solid var(--line)}
+html body main .hero h1{font-size:clamp(2.2rem,7vw,3.6rem);color:#fff}
+html body main .box{border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.4rem}
+html body main .box h3,html body main .box h2{margin-top:0;font-size:1.3rem}
+html body main .box li{margin:.45rem 0}html body main .box li::marker{color:var(--acc)}
+html body main .box p,html body main .box li{max-width:75ch}
+html body main>a.c,html body main .g>a.c{border:1px solid var(--line);border-radius:16px;transition:transform .2s,border-color .2s}html body main .g>a.c:hover{transform:translateY(-3px);border-color:var(--acc)}
+/* chan trang */
+html body footer{position:relative;margin-top:3rem}
+html body footer::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:34px;background:var(--line);-webkit-mask:var(--ridge) 0 100%/340px 100% repeat-x;mask:var(--ridge) 0 100%/340px 100% repeat-x}
+html.light body>.hero::after{background:var(--bg)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){html body .card .ph{height:160px!important}html body>.hero{min-height:70vh}html body #noelbar{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){html body *{transition:none!important}}
+@media(max-width:700px){
+html body header [data-mn]{flex-wrap:nowrap!important}
+html body header [data-mn]>a,html body header [data-mn] summary{font-size:.8rem!important;padding:.2rem .22rem!important}
+html body #noelbar button,html body #noelbar a{font-size:.72rem!important;padding:.1rem .45rem!important}
+}

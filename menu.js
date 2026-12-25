@@ -1,4 +1,5 @@
 (function(){
+if(!window.__gd){window.__gd=1;var l=document.createElement('link');l.rel='stylesheet';l.href='giaodien.css';document.head.appendChild(l)}
 if(!window.__cb){window.__cb=1;var k=document.createElement('script');k.src='canhbao.js';document.head.appendChild(k)}
 var G=[['⛰️ Đỉnh núi',[['dinh.html','Chi tiết từng đỉnh'],['sochinhphuc.html','Sổ chinh phục'],['lich.html','Lịch mùa'],['banco.html','Bản đồ'],['goiy.html','Đỉnh nào hợp với bạn?'],['sosanh.html','So sánh 2 đỉnh'],['kinhnghiem.html','Bài trải nghiệm']]],
 ['🎒 Chuẩn bị',[['chuanbi.html','Chuẩn bị chi tiết'],['dodung.html','Danh sách đồ'],['tinh.html','Tính chuyến đi'],['lichtrinh.html','Lịch trình, phiếu báo'],['tetduong.html','Đi đâu dịp 1/1']]],
