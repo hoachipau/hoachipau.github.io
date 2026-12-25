@@ -75,6 +75,7 @@ document.getElementById('m').innerHTML='<p><a href="dinh.html">← Tất cả đ
 +'<div class="box"><h3>Giấy phép</h3><p>'+x.perm+'</p></div>'
 +'<div class="box"><h3>Chi phí tham khảo</h3><p>'+x.cost+'</p></div>'
 +'<div class="box"><h3>Lưu ý</h3><p>'+x.note+'</p></div>'
++'<div class="box"><h3>Đỉnh khác nên xem</h3><p>'+[1,2,3,4].map(function(k){var o=M[(M.indexOf(x)+k)%M.length];return '<a href="'+o.id+'.html">'+o.n+' ('+o.h+')</a>'}).join(' · ')+'</p></div>'
 +'<p><a href="banco.html#'+x.id+'">🗺️ Xem trên bản đồ</a> · <a href="game.html">🎮 Chơi game leo núi</a></p><p class="foot">Thông tin tổng hợp từ các bài báo và trang du lịch. Giá, giấy phép và đường đi thay đổi theo thời điểm; hãy hỏi người dẫn đường địa phương trước khi đi.</p>';
 }
 const COST={
