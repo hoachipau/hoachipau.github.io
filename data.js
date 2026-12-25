@@ -4,8 +4,8 @@ perm:"Cần giấy phép của Vườn quốc gia Hoàng Liên; đi theo tour th
 s:[1,1,2,2,2,0,0,0,2,2,2,1],best:"Tháng 3–5 và 9–11",
 route:["Ngày 1: xe lên Trạm Tôn (~1.900 m), đi bộ qua rừng già, nghỉ trưa ~2.200 m, cắm trại ở ~2.800 m.","Ngày 2: dậy sớm lên đỉnh 3.143 m ngắm bình minh, xuống lại Trạm Tôn hoặc đi cáp treo."],
 cost:"Tour 2 ngày 1 đêm thường khoảng 2,75–2,95 triệu đồng/người; thuê porter riêng khoảng 200.000 đồng (theo các trang du lịch).",
-note:"Có cả cung Sín Chải khó hơn. Mùa mưa (tháng 6–8) đường trơn, nhiều mây mù."},
-{id:"pusilung",n:"Pu Si Lung",h:"~3.076 m",lat:22.633,lng:102.783,lv:"r",r:"Mường Tè, Lai Châu",d:"3–4 ngày",km:"60+ km cả đi lẫn về",
+note:"Mùa mưa (tháng 6–8) đường trơn, nhiều mây mù. Thông tin về cung Sín Chải đang trái nhau giữa các nguồn, xem mục Cẩm nang chi tiết."},
+{id:"pusilung",n:"Pu Si Lung",h:"~3.076 m",lat:22.633,lng:102.783,lv:"r",r:"Mường Tè, Lai Châu",d:"3–4 ngày",km:"Khoảng 60–100 km cả đi lẫn về (các nguồn ghi khác nhau)",
 perm:"Cần giấy phép của đồn biên phòng (Pa Vệ Sử) vì sát biên giới Việt – Trung.",
 s:[1,1,2,2,1,0,0,0,1,2,2,1],best:"Mùa khô, tránh mưa lớn",
 route:["Đi qua suối Nậm Sì Lường, cắm trại ven suối, vượt nhiều dốc dài.","Đoạn lên đỉnh từ cột mốc 42 là phần dốc và mệt nhất, nhiều chỗ đường hẹp một bên là vực.","Dọc đường không có quán ăn, phải mang đủ lương thực."],
@@ -66,9 +66,10 @@ function head(){return '<header><b>⛰️ Trekking Việt Nam</b><span><a href="
 function renderPeak(id){
 const x=M.find(o=>o.id===id);if(!x)return;
 document.getElementById('h').innerHTML=head();
-document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'.box{background:var(--card);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.box h3{margin:.2rem 0;color:var(--acc)}.m{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:.5rem 0}.m span{text-align:center;font-size:.75rem;padding:.35rem 0;border-radius:6px;color:#111}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'.box{background:var(--card);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.box h3{margin:.2rem 0;color:var(--acc)}.m{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:.5rem 0}.m span{text-align:center;font-size:.75rem;padding:.35rem 0;border-radius:6px;color:#111}#ct h2{margin:1.6rem 0 .4rem}#ct .src{font-size:.9rem}#ct .src li{margin:.25rem 0}</style>');
 const CL=['#ef6a5b88','#f4b942','#5cc08a'],LB=['Nên tránh','Được','Đẹp'];
 const mo=x.s.map((v,i)=>'<span style="background:'+CL[v]+'" title="'+LB[v]+'">T'+(i+1)+'</span>').join('');
+const ct=document.getElementById('ct');
 document.getElementById('m').innerHTML='<p><a href="dinh.html">← Tất cả đỉnh núi</a></p><h1>'+x.n+'</h1><p class="sub"><span class="badge" style="background:'+LV[x.lv][1]+'">'+LV[x.lv][0]+'</span> · '+x.h+' · '+x.r+'</p>'
 +'<div class="box"><h3>Tổng quan</h3><p>Thời gian: <b>'+x.d+'</b>'+(x.km?'<br>Quãng đường: <b>'+x.km+'</b>':'')+'<br>Mùa nên đi: <b>'+x.best+'</b></p><div class="m">'+mo+'</div><small class="sub">Xanh: đẹp · Vàng: được · Đỏ nhạt: nên tránh (tham khảo)</small></div>'
 +'<div class="box"><h3>Lộ trình</h3><ul>'+x.route.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'
@@ -77,6 +78,7 @@ document.getElementById('m').innerHTML='<p><a href="dinh.html">← Tất cả đ
 +'<div class="box"><h3>Lưu ý</h3><p>'+x.note+'</p></div>'
 +'<div class="box"><h3>Đỉnh khác nên xem</h3><p>'+[1,2,3,4].map(function(k){var o=M[(M.indexOf(x)+k)%M.length];return '<a href="'+o.id+'.html">'+o.n+' ('+o.h+')</a>'}).join(' · ')+'</p></div>'
 +'<p><a href="banco.html#'+x.id+'">🗺️ Xem trên bản đồ</a> · <a href="game.html">🎮 Chơi game leo núi</a></p><p class="foot">Thông tin tổng hợp từ các bài báo và trang du lịch. Giá, giấy phép và đường đi thay đổi theo thời điểm; hãy hỏi người dẫn đường địa phương trước khi đi.</p>';
+if(ct){const h=[...document.querySelectorAll('#m .box h3')].find(e=>e.textContent==='Lộ trình');if(h)h.parentNode.after(ct);else document.getElementById('m').appendChild(ct)}
 }
 const COST={
 putaleng:'Tour 2 ngày trọn gói bán trên Expedia khoảng 277 CAD/người (đơn vị Saigonese Trekking House, giá phụ thuộc số người). Chưa gồm chi phí đi lại từ Hà Nội. Giá chỉ để tham khảo, hãy hỏi đơn vị tổ chức.',
