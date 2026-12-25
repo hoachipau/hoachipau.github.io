@@ -4,7 +4,7 @@
 <div class="row"><div class="col" id="a"></div><div class="col" id="b"></div></div>
 <p id="res" style="font-size:1.1rem;min-height:2rem"></p><button class="btn" id="nw">Chơi ván mới</button>
 <p class="foot">Độ cao theo các nguồn tham khảo, có thể chênh lệch giữa các nguồn (ví dụ Pu Si Lung ghi 3.076 m hoặc 3.083 m). Xem thêm ở <a href="dinh.html">trang chi tiết các đỉnh</a>.</p></main>
-<script>
+<script src="lichsu.js"></script><script>
 document.getElementById('h').innerHTML=head();document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
 const P=M.filter(o=>/\d m$/.test(o.h));let sel=null,ok,bad,t0,iv;
 const sh=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
@@ -16,7 +16,7 @@ function pick(b){if(b.classList.contains('ok'))return;
 if(b.dataset.side==='a'){document.querySelectorAll('#a .it').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;return}
 if(!sel)return;
 if(sel.dataset.id===b.dataset.id){sel.classList.remove('sel');sel.classList.add('ok');b.classList.add('ok');sel=null;ok++;document.getElementById('ok').textContent=ok;
-if(ok===5){clearInterval(iv);const s=((Date.now()-t0)/1000).toFixed(1);document.getElementById('res').textContent='Hoàn thành trong '+s+' giây, sai '+bad+' lần!'}}
+if(ok===5){clearInterval(iv);const s=((Date.now()-t0)/1000).toFixed(1);document.getElementById('res').textContent='Hoàn thành trong '+s+' giây, sai '+bad+' lần!';if(window.LS)LS.add('ghep',-(bad*100000+Number(s)),s+' giây, sai '+bad+' lần')}}
 else{bad++;document.getElementById('bad').textContent=bad;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500)}}
-document.getElementById('nw').onclick=nw;nw();
+document.getElementById('nw').onclick=nw;nw();if(window.LS)LS.show(document.getElementById('nw'),[['ghep','Ghép độ cao']]);
 </script></body></html>
