@@ -36,16 +36,16 @@ cost:"Chưa có giá công khai ổn định.",note:"Nhóm 6–12 người đư�
 perm:"Hỏi UBND xã Bình Lư và đi cùng porter.",s:[1,2,2,2,0,0,0,0,1,2,2,1],best:"Tháng 10 đến tháng 4",
 route:["Từ bản Chu Va 12 đi ngược suối, qua rừng và nương thảo quả tới lán.","Từ lán lên đỉnh 2.751 m, nhiều đoạn dốc phải bám thang, dây.","Xuống theo đường cũ về bản; muốn đi cả Miêu Thạch Sơn và Can Chua Thìa Sảng thì tính 3 ngày."],
 cost:"Chưa có bảng giá đáng tin; một trang ghi 1,5–2 triệu đồng/người (ExoTrails). Hỏi porter theo số người.",note:"Vị trí trên bản đồ chỉ là gần đúng."},
-{id:"taxua",n:"Tà Xùa",h:"2.865 m",lat:21.32,lng:104.45,lv:"g",r:"Sơn La",d:"1–2 ngày",km:"Sống lưng khủng long ~1,5 km",
-perm:"Thường không cần giấy phép đặc biệt cho các điểm ngắm mây.",
-s:[2,2,1,0,0,0,0,0,0,2,2,2],best:"Tháng 11 đến tháng 2 (săn mây từ tháng 10 đến tháng 3)",
-route:["Sống lưng khủng long là đoạn mòn khoảng 1,5 km, nổi tiếng ngắm mây.","Ngoài ra có đỉnh Gió, cây táo mèo cô đơn, thảo nguyên Tà Xùa và chè cổ thụ."],
-cost:"Có thể đi tự túc, chi phí chủ yếu là xe và homestay.",note:"Dễ tiếp cận, hợp với người mới."},
-{id:"laothan",n:"Lảo Thẩn",h:"~2.860 m",lat:22.65,lng:103.63,lv:"g",r:"Y Tý, Bát Xát, Lào Cai",d:"1–2 ngày",km:"",
+{id:"taxua",n:"Tà Xùa",h:"2.865 m",lat:21.434,lng:104.304,lv:"o",r:"Lào Cai (Trạm Tấu) – Sơn La",d:"2–3 ngày",km:"Khoảng 13–25 km cả đi lẫn về, tùy nguồn",
+perm:"Khai báo với chính quyền xã (mang căn cước) và đi cùng porter.",
+s:[2,2,2,1,0,0,0,0,0,2,2,2],best:"Mùa khô, khoảng tháng 10 đến tháng 4",
+route:["Ngày 1: từ cửa rừng Bản Công qua mỏm đầu rùa (khoảng 2.100 m) tới lán khoảng 2.400 m.","Ngày 2: qua sống lưng khủng long lên đỉnh 2.865 m rồi về lán.","Ngày 3: xuống Trạm Tấu."],
+cost:"Tour 2 ngày từ Hà Nội được rao khoảng 2,8–4,1 triệu đồng/người (tra 12/2026). Hỏi rõ giá gồm những gì.",note:"Còn gọi Phu Sa Phìn. Sống lưng khủng long hẹp, hai bên là vực."},
+{id:"laothan",n:"Lảo Thẩn",h:"~2.860 m",lat:22.611,lng:103.686,lv:"g",r:"Y Tý, Bát Xát, Lào Cai",d:"2 ngày 1 đêm",km:"Khoảng 14–15 km cả lên lẫn xuống",
 perm:"Thường đi cùng người dẫn đường địa phương.",
 s:[1,2,2,2,1,0,0,0,1,2,2,1],best:"Mùa xuân và mùa săn mây",
-route:["Cung đường khá dễ so với độ cao, hợp người mới và gia đình.","Từ đỉnh ngắm biển mây lúc bình minh."],
-cost:"Giá thay đổi theo dịch vụ địa phương.",note:"Còn gọi Hâu Pông San (tên người Mông)."},
+route:["Ngày 1: từ thôn Phìn Hồ lên lán, khoảng 6 km.","Ngày 2: khoảng 06:00 rời lán lên đỉnh, rồi xuống chân núi, khoảng 8 km."],
+cost:"Tour 2 ngày được rao khoảng 3,3–3,7 triệu đồng/người (tra 12/2026). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.",note:"Đang cấm leo tự phát từ tháng 5/2026. Còn gọi Hâu Pông San (tên người Mông)."},
 {id:"ngoclinh",n:"Ngọc Linh",h:"2.598 m",lat:15.069,lng:107.975,lv:"o",r:"Kon Tum – Quảng Nam",d:"2–3 ngày",km:"",
 perm:"Hỏi chính quyền địa phương và đơn vị dẫn tour.",s:[2,2,2,1,0,0,0,0,0,1,1,1],best:"Tháng 1–4 (đỡ mưa)",
 route:["Đi qua suối dốc, đá phủ rêu trơn trượt trong rừng sâu."],
@@ -82,11 +82,11 @@ if(ct){const h=[...document.querySelectorAll('#m .box h3')].find(e=>e.textConten
 }
 const COST={
 putaleng:'Tour 3 ngày 2 đêm được rao từ 4,89 triệu đồng/người (Tổ Ong Adventure, tra 12/2026). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.',
-taxua:'Phòng homestay khoảng 400.000–500.000 đồng/phòng/đêm (tùy vị trí, giá theo mia.vn). Có gói 2 ngày 1 đêm từ Hà Nội khoảng 899.000 đồng/người gồm xe limousine khứ hồi và chỗ ở (theo greensm.com, giá có thể đã đổi). Nếu thuê porter, hỏi trực tiếp người địa phương.',
+taxua:'Tour 2 ngày từ Hà Nội được rao khoảng 2,8–4,1 triệu đồng/người (tra 12/2026). Hỏi rõ giá gồm những gì.',
 tananghd:'Tour 2 ngày từ TP.HCM khoảng từ 64 USD/người (theo booktourx.com). Xe khách Sài Gòn – Đức Trọng từ khoảng 200.000 đồng/chiều (theo momo.vn). Giá thay đổi theo mùa và số người.',
 ngoclinh:'Bắt buộc thuê người dẫn đường/porter địa phương (theo summits.com). Thủ tục xin phép thường làm tại Kon Tum (theo mia.vn). Chưa có mức giá rõ ràng, hãy liên hệ UBND xã Ngọc Linh hoặc đơn vị tour.',
 badien:'Vé vào cổng 10.000 đồng/người lớn. Nếu đi cáp treo lên đỉnh, tuyến Vân Sơn khứ hồi 450.000 đồng/người lớn, 350.000 đồng/trẻ em (bảng giá áp dụng 4/5–31/12/2026, theo sunparadiseland.com). Đi bộ lên thì không mất phí cáp treo.',
-laothan:'Porter bản địa từ khoảng 250.000 đồng/ngày. Phòng khách sạn ở TP. Lào Cai khoảng 300.000–600.000 đồng/đêm. Cả chuyến 3 ngày ở Lào Cai khoảng 4 triệu đồng/người (theo vnexpress.net, bài đã cũ, giá nay có thể cao hơn).',
+laothan:'Tour 2 ngày được rao khoảng 3,3–3,7 triệu đồng/người (tra 12/2026). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.',
 tachinhu:'Nên đặt chỗ ở lán gần đỉnh sớm vài tuần đến hơn một tháng vào mùa cao điểm tháng 9–11 (theo znews.vn). Cưỡi ngựa trên đỉnh khoảng 50.000 đồng/lượt. Tự đi theo nhóm khoảng 1,5–2 triệu đồng/người, tour từ Hà Nội rao khoảng 2,65–4,2 triệu (tra 12/2026). Giá porter và lán hỏi lại trước khi đi.',
 kyquansan:'Tour 3 ngày từ Hà Nội được rao khoảng 3,7–3,8 triệu đồng/người (tra 12/2026); porter khoảng 300.000 đồng/ngày (bài không ghi thời điểm). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.'
 };
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded',function(){try{var id=location.path
 /* Ra soat 24/12/2026 */
 (function(){function f(id,o){var x=M.filter(function(p){return p.id===id})[0];if(x)for(var k in o)x[k]=o[k]}
 var PX='Không được leo tự phát. Vườn quốc gia Bát Xát cấm trekking tự phát từ tháng 5/2026; hãy hỏi Ban Quản lý hoặc đơn vị được phép xem hiện có nhận khách không.';
-f('laothan',{perm:PX,cost:'Porter khoảng 500.000–600.000 đồng/người/ngày theo các trang leo núi (bài từ 2023–2024, giá có thể đã đổi). Tour trọn gói 2 ngày 1 đêm từ Hà Nội được rao khoảng 3–3,7 triệu đồng/người. Chỉ đặt khi đơn vị xác nhận được phép đưa khách vào rừng.'});
+f('laothan',{perm:PX,cost:'Tour 2 ngày được rao khoảng 3,3–3,7 triệu đồng/người (tra 12/2026). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.'});
 f('kyquansan',{perm:PX});f('putaleng',{perm:PX+' Phía Lai Châu cũng yêu cầu xin phép.'});f('nhiucosan',{perm:PX});
 f('badien',{perm:'Phải đăng ký trước (quét mã QR) và xác nhận tại chốt kiểm soát. Trẻ dưới 12 tuổi không được leo.',
 route:['Chỉ được leo tuyến Cột Điện, cả chiều lên và chiều xuống.','Xuất phát từ 5h đến 11h. Nên xuống núi trước 14h vì sau đó trời dễ tối và có sương mù.','Không leo được vẫn có thể lên đỉnh bằng cáp treo.'],
@@ -141,7 +141,7 @@ f('bidoup',{cost:'Mua tour được Vườn quốc gia cho phép. Tour 2 ngày t
 f('langbiang',{perm:'Mua vé tại cổng khu du lịch. Quy định công bố khi mở lại tuyến: leo từ 7h đến 13h, không đi khi trời mưa, đi đúng đường được chỉ dẫn, nên có hướng dẫn viên.',cost:'Vé vào cổng các nguồn ghi khác nhau, khoảng 50.000–155.000 đồng/người lớn. Xe jeep lên đồi Radar khoảng 100.000–150.000 đồng/người. Hãy xem giá tại cổng.'});
 f('chuyangsin',{perm:'Chưa mở cửa chính thức. Ban Quản lý Vườn quốc gia Chư Yang Sin khuyến cáo không trekking tại đây; vào rừng khi chưa được phép có thể bị phạt.'});
 f('chuva',{},'Cung rất khó, có sống lưng hẹp và nhiều đoạn bám dây: chỉ dành cho người đã có kinh nghiệm, không leo khi mưa. Vị trí trên bản đồ chỉ là gần đúng.');
-f('taxua',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo cấm hay quy định riêng, nhưng vẫn nên hỏi xã Tà Xùa trước khi leo đỉnh trong rừng.');
+f('taxua',{},'Lần rà soát 27/12/2026 chưa thấy thông báo cấm; khai báo với chính quyền xã trước khi leo.');
 f('tananghd',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo đóng tuyến mới, hãy hỏi đơn vị tour trước khi đi.');
 })();
 /* Toa do dinh tu OpenStreetMap, 27/12/2026 */
