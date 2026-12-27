@@ -11,18 +11,18 @@ s:[1,1,2,2,1,0,0,0,1,2,2,1],best:"Mùa khô, tránh mưa lớn",
 route:["Đi qua suối Nậm Sì Lường, cắm trại ven suối, vượt nhiều dốc dài.","Đoạn lên đỉnh từ cột mốc 42 là phần dốc và mệt nhất, nhiều chỗ đường hẹp một bên là vực.","Dọc đường không có quán ăn, phải mang đủ lương thực."],
 cost:"Chưa có mức giá công khai ổn định, nên hỏi trực tiếp đơn vị dẫn tour.",
 note:"Độ cao ghi 3.076 m hoặc 3.083 m tuỳ nguồn. Chỉ nên đi khi đã có kinh nghiệm."},
-{id:"putaleng",n:"Putaleng",h:"3.049 m",lat:22.38,lng:103.6,lv:"r",r:"Tam Đường, Lai Châu",d:"2–3 ngày",km:"16+ km một chiều (cung Sì Thâu Chải)",
+{id:"putaleng",n:"Putaleng",h:"3.049 m",lat:22.423,lng:103.603,lv:"r",r:"Xã Tả Lèng, Lai Châu",d:"2–3 ngày",km:"Khoảng 20–24 km cả chuyến (lịch 3 ngày từ Sì Thâu Chải)",
 perm:"Thường cần xin phép địa phương hoặc đi qua đơn vị có hướng dẫn viên.",
-s:[0,1,2,2,1,0,0,0,1,2,1,0],best:"Tháng 3 (mùa đỗ quyên) và mùa thu",
-route:["Có cung Tà Lèng và cung Sì Thâu Chải; cung Sì Thâu Chải dài, nhiều đoạn dốc gắt, có chỗ phải đu dây, trèo thang.","Một số tour ngủ lán ở độ cao ~2.500 m rồi lên đỉnh."],
-cost:"Giá thay đổi theo tour, nên hỏi trực tiếp.",
-note:"Một số nguồn ghi 3.096 m. Rừng nguyên sinh, rêu phong và rừng trúc."},
-{id:"kyquansan",n:"Ky Quan San",h:"3.046 m",lat:22.5,lng:103.72,lv:"o",r:"Bát Xát, Lào Cai",d:"3 ngày 2 đêm",km:"~30–32 km cả đi lẫn về",
+s:[0,1,2,2,1,0,0,0,1,2,1,0],best:"Tháng 3–4 (đỗ quyên) và tháng 9–11",
+route:["Ngày 1: từ Sì Thâu Chải lên lán, khoảng 6,7 km trong 8 giờ.","Ngày 2: qua đỉnh Đỗ Quyên lên đỉnh Putaleng 3.049 m, rồi về lán phía Hồ Thầu.","Ngày 3: xuống hướng Tả Lèng, khoảng 7,5 km trong 6 giờ."],
+cost:"Tour 3 ngày 2 đêm được rao từ 4,89 triệu đồng/người (Tổ Ong Adventure, tra 12/2026). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.",
+note:"Đang cấm leo tự phát từ tháng 5/2026. Một số nguồn ghi 3.096 m. Rừng nguyên sinh, rêu phong và rừng trúc."},
+{id:"kyquansan",n:"Ky Quan San",h:"3.046 m",lat:22.508,lng:103.587,lv:"o",r:"Bát Xát, Lào Cai",d:"3 ngày 2 đêm",km:"Khoảng 30 km cả đi lẫn về",
 perm:"Thường đi qua dịch vụ địa phương có hướng dẫn viên và porter.",
 s:[1,2,2,2,1,0,0,0,1,2,2,1],best:"Mùa xuân (đỗ quyên) và mùa thu",
-route:["Đi qua rừng nguyên sinh, rừng trúc và vách đá phủ rêu, có chỗ phải bám đá, bám cây.","Ngủ lán ở độ cao lớn, bình minh trên đỉnh có biển mây."],
-cost:"Giá thay đổi theo đoàn.",
-note:"Còn gọi là Bạch Mộc Lương Tử, mức khó 4/5 theo một số nguồn."},
+route:["Ngày 1: từ bản Ky Quan San leo qua ruộng bậc thang, rừng trúc và suối tới khu lán.","Ngày 2: đón bình minh ở núi Muối, lên đỉnh 3.046 m qua sống lưng khủng long rồi về lán.","Ngày 3: xuống theo đường cũ, khoảng 15:00 tới điểm xuất phát."],
+cost:"Tour 3 ngày từ Hà Nội được rao khoảng 3,7–3,8 triệu đồng/người (tra 12/2026); porter khoảng 300.000 đồng/ngày (bài không ghi thời điểm). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.",
+note:"Đang cấm leo tự phát từ tháng 5/2026. Còn gọi là Bạch Mộc Lương Tử, mức khó 4/5 theo một số nguồn."},
 {id:"talienson",n:"Tả Liên Sơn",h:"~2.996 m",lat:22.463,lng:103.556,lv:"o",r:"Tam Đường, Lai Châu",d:"2–3 ngày",km:"Khoảng 17 km cả đi lẫn về từ Tả Lèng; 8,88 km một chiều từ Sin Suối Hồ",
 perm:"Nên hỏi địa phương trước khi đi.",
 s:[2,2,2,2,1,0,0,0,1,2,2,2],best:"Tháng 9 đến tháng 5; lá phong khoảng cuối tháng 10 đến tháng 11",
@@ -81,14 +81,14 @@ document.getElementById('m').innerHTML='<p><a href="dinh.html">← Tất cả đ
 if(ct){const h=[...document.querySelectorAll('#m .box h3')].find(e=>e.textContent==='Lộ trình');if(h)h.parentNode.after(ct);else document.getElementById('m').appendChild(ct)}
 }
 const COST={
-putaleng:'Tour 2 ngày trọn gói bán trên Expedia khoảng 277 CAD/người (đơn vị Saigonese Trekking House, giá phụ thuộc số người). Chưa gồm chi phí đi lại từ Hà Nội. Giá chỉ để tham khảo, hãy hỏi đơn vị tổ chức.',
+putaleng:'Tour 3 ngày 2 đêm được rao từ 4,89 triệu đồng/người (Tổ Ong Adventure, tra 12/2026). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.',
 taxua:'Phòng homestay khoảng 400.000–500.000 đồng/phòng/đêm (tùy vị trí, giá theo mia.vn). Có gói 2 ngày 1 đêm từ Hà Nội khoảng 899.000 đồng/người gồm xe limousine khứ hồi và chỗ ở (theo greensm.com, giá có thể đã đổi). Nếu thuê porter, hỏi trực tiếp người địa phương.',
 tananghd:'Tour 2 ngày từ TP.HCM khoảng từ 64 USD/người (theo booktourx.com). Xe khách Sài Gòn – Đức Trọng từ khoảng 200.000 đồng/chiều (theo momo.vn). Giá thay đổi theo mùa và số người.',
 ngoclinh:'Bắt buộc thuê người dẫn đường/porter địa phương (theo summits.com). Thủ tục xin phép thường làm tại Kon Tum (theo mia.vn). Chưa có mức giá rõ ràng, hãy liên hệ UBND xã Ngọc Linh hoặc đơn vị tour.',
 badien:'Vé vào cổng 10.000 đồng/người lớn. Nếu đi cáp treo lên đỉnh, tuyến Vân Sơn khứ hồi 450.000 đồng/người lớn, 350.000 đồng/trẻ em (bảng giá áp dụng 4/5–31/12/2026, theo sunparadiseland.com). Đi bộ lên thì không mất phí cáp treo.',
 laothan:'Porter bản địa từ khoảng 250.000 đồng/ngày. Phòng khách sạn ở TP. Lào Cai khoảng 300.000–600.000 đồng/đêm. Cả chuyến 3 ngày ở Lào Cai khoảng 4 triệu đồng/người (theo vnexpress.net, bài đã cũ, giá nay có thể cao hơn).',
 tachinhu:'Nên đặt chỗ ở lán gần đỉnh sớm vài tuần đến hơn một tháng vào mùa cao điểm tháng 9–11 (theo znews.vn). Cưỡi ngựa trên đỉnh khoảng 50.000 đồng/lượt. Tự đi theo nhóm khoảng 1,5–2 triệu đồng/người, tour từ Hà Nội rao khoảng 2,65–4,2 triệu (tra 12/2026). Giá porter và lán hỏi lại trước khi đi.',
-kyquansan:'Nên đi cùng porter bản địa ở Bát Xát, Lào Cai (theo sunparadiseland.com). Đoạn đường vào chân núi xấu, có thể thuê xe ôm vào điểm leo. Chưa có mức giá rõ, hãy hỏi porter hoặc đơn vị tour.'
+kyquansan:'Tour 3 ngày từ Hà Nội được rao khoảng 3,7–3,8 triệu đồng/người (tra 12/2026); porter khoảng 300.000 đồng/ngày (bài không ghi thời điểm). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.'
 };
 M.forEach(o=>{if(COST[o.id])o.cost=COST[o.id]});
 document.addEventListener('DOMContentLoaded',function(){if(document.querySelector('a[href^="mailto:"]'))return;var f=document.createElement('footer');f.style.cssText='text-align:center;padding:1.5rem 1rem;opacity:.8;font-size:.9rem';f.innerHTML='📧 Liên hệ: <a href="mailto:thanhdt@live.com">thanhdt@live.com</a>';document.body.appendChild(f)});
