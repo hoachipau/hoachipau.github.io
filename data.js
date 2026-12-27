@@ -2,9 +2,9 @@ const M=[
 {id:"fansipan",n:"Fansipan",h:"3.143 m",lat:22.3033,lng:103.775,lv:"o",r:"Sa Pa, Lào Cai",d:"2 ngày 1 đêm",km:"~11 km một chiều (cung Trạm Tôn)",
 perm:"Cần giấy phép của Vườn quốc gia Hoàng Liên; đi theo tour thì công ty lo giấy phép.",
 s:[1,1,2,2,2,0,0,0,2,2,2,1],best:"Tháng 3–5 và 9–11",
-route:["Ngày 1: xe lên Trạm Tôn (~1.900 m), đi bộ qua rừng già, nghỉ trưa ~2.200 m, cắm trại ở ~2.800 m.","Ngày 2: dậy sớm lên đỉnh 3.143 m ngắm bình minh, xuống lại Trạm Tôn hoặc đi cáp treo."],
-cost:"Tour 2 ngày 1 đêm thường khoảng 2,75–2,95 triệu đồng/người; thuê porter riêng khoảng 200.000 đồng (theo các trang du lịch).",
-note:"Mùa mưa (tháng 6–8) đường trơn, nhiều mây mù. Thông tin về cung Sín Chải đang trái nhau giữa các nguồn, xem mục Cẩm nang chi tiết."},
+route:["Ngày 1: xe lên Trạm Tôn, đi qua rừng già, nghỉ trưa khoảng 2.200 m, ngủ lán khoảng 2.800 m.","Ngày 2: dậy khoảng 03:30 lên đỉnh, rồi đi bộ về Trạm Tôn hoặc xuống bằng cáp treo."],
+cost:"Tour 2 ngày ước khoảng 2,5–4,5 triệu đồng/người; leo trong ngày từ Sa Pa khoảng 1,5–2,5 triệu (tra 12/2026).",
+note:"Mùa đông có thể băng giá, mùa mưa (tháng 6–8) đường trơn. Bắt buộc đi cùng hướng dẫn viên được cấp phép."},
 {id:"pusilung",n:"Pu Si Lung",h:"~3.076 m",lat:22.633,lng:102.783,lv:"r",r:"Mường Tè, Lai Châu",d:"3–4 ngày",km:"Khoảng 60–100 km cả đi lẫn về (các nguồn ghi khác nhau)",
 perm:"Cần giấy phép của đồn biên phòng (Pa Vệ Sử) vì sát biên giới Việt – Trung.",
 s:[1,1,2,2,1,0,0,0,1,2,2,1],best:"Mùa khô, tránh mưa lớn",
@@ -125,7 +125,7 @@ f('kyquansan',{perm:PX});f('putaleng',{perm:PX+' Phía Lai Châu cũng yêu cầ
 f('badien',{perm:'Phải đăng ký trước (quét mã QR) và xác nhận tại chốt kiểm soát. Trẻ dưới 12 tuổi không được leo.',
 route:['Chỉ được leo tuyến Cột Điện, cả chiều lên và chiều xuống.','Xuất phát từ 5h đến 11h. Nên xuống núi trước 14h vì sau đó trời dễ tối và có sương mù.','Không leo được vẫn có thể lên đỉnh bằng cáp treo.'],
 note:'Không tách đoàn hoặc rẽ vào đường mòn khác. Ban quản lý có thể tạm dừng leo núi khi mưa bão.'});
-f('fansipan',{perm:'Bắt buộc đăng ký, xin giấy phép và đi cùng hướng dẫn viên được cấp phép (Vườn quốc gia Hoàng Liên). Đi theo tour thì công ty lo thủ tục.',cost:'Tour 2 ngày 1 đêm thường khoảng 2,75–2,95 triệu đồng/người (theo các trang du lịch, hãy hỏi lại giá hiện tại).'});
+f('fansipan',{perm:'Bắt buộc đăng ký, xin giấy phép và đi cùng hướng dẫn viên được cấp phép (Vườn quốc gia Hoàng Liên). Đi theo tour thì công ty lo thủ tục.',cost:'Tour 2 ngày ước khoảng 2,5–4,5 triệu đồng/người; leo trong ngày từ Sa Pa khoảng 1,5–2,5 triệu (tra 12/2026, hãy hỏi lại giá hiện tại).'});
 f('talienson',{route:['Một trong các đỉnh cao của Lai Châu, cảnh quan rộng thoáng, nhiều mây núi.'],perm:'Phải xin phép địa phương trước khi đi (huyện Tam Đường cũ từng cấm các đoàn leo chưa được phép).'});
 })();
 /* Ra soat dot 2, 24/12/2026 */
