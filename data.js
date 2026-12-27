@@ -23,19 +23,19 @@ s:[1,2,2,2,1,0,0,0,1,2,2,1],best:"Mùa xuân (đỗ quyên) và mùa thu",
 route:["Đi qua rừng nguyên sinh, rừng trúc và vách đá phủ rêu, có chỗ phải bám đá, bám cây.","Ngủ lán ở độ cao lớn, bình minh trên đỉnh có biển mây."],
 cost:"Giá thay đổi theo đoàn.",
 note:"Còn gọi là Bạch Mộc Lương Tử, mức khó 4/5 theo một số nguồn."},
-{id:"talienson",n:"Tả Liên Sơn",h:"~2.996 m",lat:22.33,lng:103.7,lv:"o",r:"Tam Đường, Lai Châu",d:"2 ngày 1 đêm",km:"",
+{id:"talienson",n:"Tả Liên Sơn",h:"~2.996 m",lat:22.463,lng:103.556,lv:"o",r:"Tam Đường, Lai Châu",d:"2–3 ngày",km:"Khoảng 17 km cả đi lẫn về từ Tả Lèng; 8,88 km một chiều từ Sin Suối Hồ",
 perm:"Nên hỏi địa phương trước khi đi.",
-s:[0,1,2,2,1,0,0,0,1,2,2,0],best:"Mùa khô",
+s:[2,2,2,2,1,0,0,0,1,2,2,2],best:"Tháng 9 đến tháng 5; lá phong khoảng cuối tháng 10 đến tháng 11",
 route:["Đỉnh cao nhất Lai Châu, cảnh quan rộng thoáng, nhiều mây núi."],
-cost:"Chưa có giá công khai ổn định.",note:"Thông tin còn ít, hãy nhờ hướng dẫn viên địa phương."},
+cost:"Tự tổ chức khoảng 1,45 triệu đồng/người (bài cũ); tour từ Hà Nội rao khoảng 3,3–5,5 triệu (tra 12/2026).",note:"Trên núi gần như mất sóng: báo lịch trình trước, đi cùng porter, không tách đoàn."},
 {id:"tachinhu",n:"Tà Chì Nhù",h:"2.979 m",lat:21.55,lng:104.3,lv:"o",r:"Trạm Tấu, Yên Bái (cũ)",d:"2 ngày 1 đêm",km:"Khoảng 7–11 km mỗi chiều (các nguồn đo khác nhau)",
 perm:"Hỏi địa phương.",s:[1,1,1,2,1,0,0,0,1,2,2,2],best:"Tháng 10 đến tháng 4; hoa chi pâu khoảng tháng 10–11",
 route:["Đi xe từ Trạm Tấu vào khu Mỏ Chì, bắt đầu leo buổi sáng, qua suối và rừng thấp.","Ra đồi cỏ và sống núi, chiều tới lán (khoảng 2.400–2.800 m tùy lán).","Dậy sớm đi cùng porter lên đỉnh 2.979 m đón bình minh.","Về lán ăn sáng rồi xuống Mỏ Chì, hoặc xuống phía Nậm Nghẹp nếu đã hẹn xe."],
 cost:"Chưa có giá công khai ổn định.",note:"Nhóm 6–12 người được khuyên là phù hợp."},
-{id:"chuva",n:"Chu Va",h:"Chưa rõ độ cao",lat:22.3,lng:103.56,lv:"r",r:"Tam Đường, Lai Châu",d:"3 ngày",km:"",
-perm:"Hỏi địa phương.",s:[0,1,2,2,1,0,0,0,1,2,1,0],best:"Mùa khô",
-route:["Địa hình hiểm trở, chỉ dành cho người có kinh nghiệm."],
-cost:"Chưa có giá công khai ổn định.",note:"Vị trí trên bản đồ chỉ là gần đúng."},
+{id:"chuva",n:"Chu Va",h:"2.751 m",lat:22.3,lng:103.56,lv:"r",r:"Bản Chu Va 12, xã Bình Lư, Lai Châu",d:"2–3 ngày",km:"Khoảng 20 km cả đi lẫn về (riêng Chu Va)",
+perm:"Hỏi UBND xã Bình Lư và đi cùng porter.",s:[1,2,2,2,0,0,0,0,1,2,2,1],best:"Tháng 10 đến tháng 4",
+route:["Từ bản Chu Va 12 đi ngược suối, qua rừng và nương thảo quả tới lán.","Từ lán lên đỉnh 2.751 m, nhiều đoạn dốc phải bám thang, dây.","Xuống theo đường cũ về bản; muốn đi cả Miêu Thạch Sơn và Can Chua Thìa Sảng thì tính 3 ngày."],
+cost:"Chưa có bảng giá đáng tin; một trang ghi 1,5–2 triệu đồng/người (ExoTrails). Hỏi porter theo số người.",note:"Vị trí trên bản đồ chỉ là gần đúng."},
 {id:"taxua",n:"Tà Xùa",h:"2.865 m",lat:21.32,lng:104.45,lv:"g",r:"Sơn La",d:"1–2 ngày",km:"Sống lưng khủng long ~1,5 km",
 perm:"Thường không cần giấy phép đặc biệt cho các điểm ngắm mây.",
 s:[2,2,1,0,0,0,0,0,0,2,2,2],best:"Tháng 11 đến tháng 2 (săn mây từ tháng 10 đến tháng 3)",
@@ -133,14 +133,14 @@ f('talienson',{route:['Một trong các đỉnh cao của Lai Châu, cảnh quan
 f('pusilung',{h:'~3.083 m',perm:'Bắt buộc xin giấy phép: làm tại Bộ chỉ huy Bộ đội Biên phòng tỉnh Lai Châu, sau đó trình báo Đồn Biên phòng Pa Vệ Sử. Một đơn vị tour khuyên nộp trước khoảng 30 ngày.'});
 f('tachinhu',{r:'Xã Hạnh Phúc, Lào Cai (Trạm Tấu, Yên Bái cũ)',perm:'Hỏi UBND xã Hạnh Phúc (hoặc xã Ngọc Chiến, Sơn La nếu leo phía đó) và đi cùng porter.'},'Tháng 12/2026 đã có người tách đoàn, rơi điện thoại, mất liên lạc hai ngày rồi mới được tìm thấy. Không tách đoàn, đi cùng porter, báo lịch trình cho người thân và đừng chỉ dựa vào điện thoại để định vị.');
 f('ngoclinh',{r:'Quảng Ngãi – Đà Nẵng (Kon Tum – Quảng Nam cũ)',perm:'Rừng đặc dụng được bảo vệ nghiêm ngặt: phải xin phép trước (các trang du lịch khuyên khoảng 15 ngày) và đi cùng người dẫn. Đầu mối làm thủ tục có thể đã đổi sau sáp nhập, hãy hỏi UBND xã và Hạt Kiểm lâm sở tại.',cost:'Chưa có mức giá công khai ổn định, hãy hỏi đơn vị dẫn đường được phép.'},'Một số nguồn ghi độ cao 2.605 m.');
-f('talienson',{r:'Sin Suối Hồ, Lai Châu',route:['Một cung xuất phát từ bản Sin Suối Hồ, dài khoảng 8,88 km lên đỉnh (cung giải leo núi tỉnh Lai Châu tháng 4/2026).','Rừng nguyên sinh, cảnh quan rộng thoáng, nhiều mây núi.'],perm:'Hỏi UBND xã Sin Suối Hồ trước khi đi. Năm 2019 huyện Tam Đường (cũ) từng yêu cầu các đoàn phải được cấp phép.'});
+f('talienson',{r:'Xã Tả Lèng, Lai Châu',route:['Từ Tả Lèng đi xe máy ra bìa rừng rồi theo đường mòn lên lán (hoặc đi từ bản Sin Suối Hồ, 8,88 km lên đỉnh).','Qua rừng già phủ rêu, dốc đá và bụi trúc lên đỉnh, rồi xuống núi.'],perm:'Hỏi UBND xã Tả Lèng (hoặc xã Sin Suối Hồ nếu đi từ đó). Năm 2019 huyện Tam Đường cũ từng yêu cầu các đoàn phải được cấp phép.'});
 f('nguchison',{perm:'Hỏi UBND xã Ngũ Chỉ Sơn (đơn vị đã tổ chức giải leo núi tại đây tháng 10/2026) và đi cùng người dẫn đường.'});
 f('lungcung',{r:'Nậm Có, Lào Cai (Mù Cang Chải, Yên Bái cũ)',perm:'Đăng ký với UBND xã và đi cùng porter hoặc đơn vị tour địa phương.',cost:'Tour 2 ngày từ Hà Nội được rao khoảng 2,6–3,6 triệu đồng/người (giá ở nhiều thời điểm khác nhau). Xe ôm vào điểm leo khoảng 300.000–400.000 đồng hai chiều.'});
 f('samu',{},'Quãng đường các nguồn ghi rất khác nhau (từ khoảng 12 km đến 26 km), hãy hỏi porter trước khi lên lịch.');
 f('bidoup',{cost:'Mua tour được Vườn quốc gia cho phép. Tour 2 ngày từ TP.HCM được rao khoảng 3,5–4 triệu đồng/người.'});
 f('langbiang',{perm:'Mua vé tại cổng khu du lịch. Quy định công bố khi mở lại tuyến: leo từ 7h đến 13h, không đi khi trời mưa, đi đúng đường được chỉ dẫn, nên có hướng dẫn viên.',cost:'Vé vào cổng các nguồn ghi khác nhau, khoảng 50.000–155.000 đồng/người lớn. Xe jeep lên đồi Radar khoảng 100.000–150.000 đồng/người. Hãy xem giá tại cổng.'});
 f('chuyangsin',{perm:'Chưa mở cửa chính thức. Ban Quản lý Vườn quốc gia Chư Yang Sin khuyến cáo không trekking tại đây; vào rừng khi chưa được phép có thể bị phạt.'});
-f('chuva',{},'Chưa tìm được nguồn đáng tin để xác minh độ cao, đường đi và thủ tục của đỉnh này.');
+f('chuva',{},'Cung rất khó, có sống lưng hẹp và nhiều đoạn bám dây: chỉ dành cho người đã có kinh nghiệm, không leo khi mưa. Vị trí trên bản đồ chỉ là gần đúng.');
 f('taxua',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo cấm hay quy định riêng, nhưng vẫn nên hỏi xã Tà Xùa trước khi leo đỉnh trong rừng.');
 f('tananghd',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo đóng tuyến mới, hãy hỏi đơn vị tour trước khi đi.');
 })();
