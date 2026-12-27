@@ -1,7 +1,7 @@
 /* Canh bao an toan va quy dinh, cap nhat 26/12/2026 */
 (function(){
 var BX={s:'https://tuoitre.vn/saigontimes/cam-trekking-tu-phat-loat-dinh-nui-noi-tieng-o-mien-bac-1061229857.htm',n:'KTSG/Tuổi Trẻ, 18/5/2026',
-t:'Từ tháng 5/2026, Ban Quản lý Vườn quốc gia Bát Xát cấm leo núi, trekking tự phát tại đỉnh này. Vào rừng khi chưa được phép có thể bị phạt. Chúng tôi chưa thấy thông báo chính thức nào về việc mở lại, hãy hỏi Ban Quản lý hoặc đơn vị được phép trước khi đặt chuyến. Có công ty vẫn rao lịch tour: đừng coi đó là đã mở cửa, hãy yêu cầu xem giấy phép.'};
+t:'Từ tháng 5/2026, Ban Quản lý Vườn quốc gia Bát Xát cấm leo núi, trekking tự phát tại đỉnh này. Vào rừng khi chưa được phép có thể bị phạt. Ngày 15/12/2026, Báo Lào Cai cho biết Vườn vẫn treo biển yêu cầu không tự ý leo một số đỉnh cao khi chưa được phép. Rà soát ngày 27/12/2026 chưa thấy thông báo chính thức mở lại, hãy hỏi Ban Quản lý hoặc đơn vị được phép trước khi đặt chuyến. Có công ty vẫn rao lịch tour: đừng coi đó là đã mở cửa, hãy yêu cầu xem giấy phép.'};
 var W={chuyangsin:{s:'https://tienphong.vn/cam-trekking-tu-phat-tai-noc-nha-dak-lak-post1842343.tpo',n:'Tiền Phong, 11/5/2026',
 t:'Ban Quản lý Vườn quốc gia Chư Yang Sin cho biết hoạt động trải nghiệm trong rừng chưa mở cửa chính thức và khuyến cáo không trekking tự phát.'},laothan:BX,kyquansan:BX,putaleng:BX,nhiucosan:BX,
 badien:{s:'https://dantri.com.vn/thoi-su/nhieu-nguoi-con-chu-quan-voi-quy-dinh-an-toan-khi-leo-nui-ba-den-o-tay-ninh-20261204232339450.htm',n:'Dân trí, tháng 12/2026',

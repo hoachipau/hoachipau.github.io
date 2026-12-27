@@ -144,3 +144,5 @@ f('chuva',{},'Chưa tìm được nguồn đáng tin để xác minh độ cao, 
 f('taxua',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo cấm hay quy định riêng, nhưng vẫn nên hỏi xã Tà Xùa trước khi leo đỉnh trong rừng.');
 f('tananghd',{},'Lần rà soát 24/12/2026 chưa tìm thấy thông báo đóng tuyến mới, hãy hỏi đơn vị tour trước khi đi.');
 })();
+/* Toa do dinh tu OpenStreetMap, 27/12/2026 */
+[['nhiucosan',22.584,103.5833],['lungcung',21.9025,104.2309],['nguchison',22.4097,103.7426],['bidoup',12.0912,108.6624],['chuyangsin',12.4061,108.4243]].forEach(function(a){var x=M.filter(function(p){return p.id===a[0]})[0];if(x){x.lat=a[1];x.lng=a[2]}});
