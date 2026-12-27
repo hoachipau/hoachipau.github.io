@@ -30,7 +30,7 @@ route:["Đỉnh cao nhất Lai Châu, cảnh quan rộng thoáng, nhiều mây n
 cost:"Chưa có giá công khai ổn định.",note:"Thông tin còn ít, hãy nhờ hướng dẫn viên địa phương."},
 {id:"tachinhu",n:"Tả Chì Nhù",h:"2.979 m",lat:21.55,lng:104.3,lv:"o",r:"Trạm Tấu, Yên Bái (cũ)",d:"2 ngày 1 đêm",km:"",
 perm:"Hỏi địa phương.",s:[1,1,1,2,1,0,0,0,1,2,2,2],best:"Cuối thu, đông",
-route:["Cuối thu có hoa tử cầu nở, đêm lạnh cần áo chắn gió và áo giữ nhiệt."],
+route:["Cuối thu có hoa chi pâu nở, đêm lạnh cần áo chắn gió và áo giữ nhiệt."],
 cost:"Chưa có giá công khai ổn định.",note:"Nhóm 6–12 người được khuyên là phù hợp."},
 {id:"chuva",n:"Chu Va",h:"Chưa rõ độ cao",lat:22.3,lng:103.56,lv:"r",r:"Tam Đường, Lai Châu",d:"3 ngày",km:"",
 perm:"Hỏi địa phương.",s:[0,1,2,2,1,0,0,0,1,2,1,0],best:"Mùa khô",
