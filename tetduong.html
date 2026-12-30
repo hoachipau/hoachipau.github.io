@@ -7,11 +7,11 @@
 <script>
 document.getElementById('h').innerHTML=head();document.head.insertAdjacentHTML('beforeend','<style>'+CSS+'</style>');
 var now=new Date(),Y=now.getMonth()===11?now.getFullYear()+1:now.getFullYear(),d1=new Date(Y,0,1),DN=['Chủ nhật','thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy'];
-document.getElementById('intro').textContent='Ngày 1/1/'+Y+' rơi vào '+DN[d1.getDay()]+'. Dưới đây là các đỉnh được đánh giá đẹp vào tháng 1, chia theo số ngày cần đi.';
+var soon=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=3);if(!soon)document.querySelector('h1').textContent='🗓️ Đỉnh núi đẹp trong tháng 1';document.getElementById('intro').textContent=(soon?'Ngày 1/1/'+Y+' rơi vào '+DN[d1.getDay()]:'Kỳ nghỉ Tết Dương lịch đã qua')+'. Dưới đây là các đỉnh được đánh giá đẹp vào tháng 1, chia theo số ngày cần đi.';
 function days(o){if(/trong ngày/i.test(o.d))return 1;var m=String(o.d).match(/\d+/);return m?+m[0]:0}
 var L=M.filter(function(o){return o.s&&o.s[0]===2});
 var RK={g:1,o:2,r:3};L.sort(function(a,b){return (days(a)||9)-(days(b)||9)||RK[a.lv]-RK[b.lv]});
-var ahead=Math.round((d1-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),showW=ahead>=0&&ahead<=13;
+var ahead=Math.round((d1-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),showW=ahead>=-2&&ahead<=13;
 var WC=function(c){if(c===0)return'☀️';if(c<=2)return'🌤️';if(c===3)return'☁️';if(c<=48)return'🌫️';if(c<=67)return'🌧️';if(c<=77)return'🌨️';if(c<=82)return'🌦️';return'⛈️'};
 function card(o){var n=days(o);return '<div class="c"><h3><a href="'+o.id+'.html">'+o.n+'</a></h3><div class="m"><span class="badge" style="background:'+LV[o.lv][1]+'">'+LV[o.lv][0]+'</span> · '+o.h+' · '+o.r+' · ⏱️ '+o.d+'</div><div class="m" style="margin-top:.4rem">'+(o.best||'')+'</div>'+(o.lat&&showW?'<div class="w" id="w_'+o.id+'">Đang tải dự báo 1–3/1...</div>':'')+'</div>'}
 document.getElementById('A').innerHTML=L.filter(function(o){var n=days(o);return n&&n<=3}).map(card).join('')||'<p class="m">Không có.</p>';
