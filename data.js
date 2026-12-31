@@ -85,7 +85,7 @@ putaleng:'Tour 3 ngày 2 đêm được rao từ 4,89 triệu đồng/người (
 taxua:'Tour 2 ngày từ Hà Nội được rao khoảng 2,8–4,1 triệu đồng/người (tra 12/2026). Hỏi rõ giá gồm những gì.',
 tananghd:'Tour 2 ngày từ TP.HCM được rao từ khoảng 3,29 triệu đồng/người (tra 12/2026). Hỏi rõ giá gồm những gì.',
 ngoclinh:'Bắt buộc thuê người dẫn đường/porter địa phương (theo summits.com). Thủ tục xin phép thường làm tại Kon Tum (theo mia.vn). Chưa có mức giá rõ ràng, hãy liên hệ UBND xã Ngọc Linh hoặc đơn vị tour.',
-badien:'Vé vào cổng 10.000 đồng/người lớn. Nếu đi cáp treo lên đỉnh, tuyến Vân Sơn khứ hồi 450.000 đồng/người lớn, 350.000 đồng/trẻ em (bảng giá áp dụng 4/5–31/12/2026, theo sunparadiseland.com). Đi bộ lên thì không mất phí cáp treo.',
+badien:'Vé vào cổng 10.000 đồng/người lớn. Nếu đi cáp treo lên đỉnh, tuyến Vân Sơn khứ hồi 450.000 đồng/người lớn, 350.000 đồng/trẻ em theo bảng giá cũ đã hết hạn 31/12/2026 (sunparadiseland.com); chưa tìm được bảng giá chính thức 2027, hãy xem giá tại Sun World trước khi đi. Đi bộ lên thì không mất phí cáp treo.',
 laothan:'Tour 2 ngày được rao khoảng 3,3–3,7 triệu đồng/người (tra 12/2026). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.',
 tachinhu:'Nên đặt chỗ ở lán gần đỉnh sớm vài tuần đến hơn một tháng vào mùa cao điểm tháng 9–11 (theo znews.vn). Cưỡi ngựa trên đỉnh khoảng 50.000 đồng/lượt. Tự đi theo nhóm khoảng 1,5–2 triệu đồng/người, tour từ Hà Nội rao khoảng 2,65–4,2 triệu (tra 12/2026). Giá porter và lán hỏi lại trước khi đi.',
 kyquansan:'Tour 3 ngày từ Hà Nội được rao khoảng 3,7–3,8 triệu đồng/người (tra 12/2026); porter khoảng 300.000 đồng/ngày (bài không ghi thời điểm). Chỉ đặt khi đơn vị chứng minh được phép đưa khách vào rừng.'
