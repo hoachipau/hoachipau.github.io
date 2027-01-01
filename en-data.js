@@ -13,7 +13,7 @@ var PK=[
 ['taxua','Ta Xua','2,865 m','Lao Cai – Son La','n','2–3 days',2,'about 13–25 km return','222100000222','o','Register with the commune, go with a porter',21.434,104.304],
 ['laothan','Lao Than','2,860 m','Lao Cai (Y Ty)','n','2 days 1 night',2,'about 14–15 km','122210001221','x','Self-organised trekking banned',22.611,103.686],
 ['nguchison','Ngu Chi Son','2,858 m','Lao Cai – Lai Chau','n','2–3 days',2,'see the page','112210001221','r','Ask the commune which route is in use'],
-['samu','Sa Mu (U Bo)','2,756 m','Son La','n','2 days 1 night',2,'about 8 km to the hut','222210001112','g','Ask locally, go with a porter'],
+['samu','Sa Mu (U Bo)','2,756 m','Son La','n','2 days 1 night',2,'about 26 km (10 up, 16 down)','222210001112','g','Ask locally, go with a porter'],
 ['chuva','Chu Va','2,751 m','Lai Chau','n','2–3 days',2,'about 20 km return','122200001221','r','Ask the commune, go with a porter',22.3,103.56],
 ['ngoclinh','Ngoc Linh','2,598 m','Da Nang – Quang Ngai','s','2–3 days',2,'see the page','222100000111','o','Permission and guide, ask 15 days ahead',15.069,107.975],
 ['chuyangsin','Chu Yang Sin','2,442 m','Dak Lak','s','Not open',2,'see the page','222210000112','x','Not open to trekkers'],

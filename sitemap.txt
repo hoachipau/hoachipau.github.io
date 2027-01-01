@@ -92,3 +92,4 @@ https://hoachipau.github.io/en-compare.html
 https://hoachipau.github.io/en-finder.html
 https://hoachipau.github.io/en-calculator.html
 https://hoachipau.github.io/en-planner.html
+https://hoachipau.github.io/en-tools.html
