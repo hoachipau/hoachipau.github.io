@@ -46,7 +46,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:600px){html body .card .ph{height:160px!important}html body>.hero{min-height:70vh}html body #noelbar{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){html body *{transition:none!important}}
 @media(max-width:700px){
-html body header [data-mn]{flex-wrap:nowrap!important}
-html body header [data-mn]>a,html body header [data-mn] summary{font-size:.8rem!important;padding:.2rem .22rem!important}
 html body #noelbar button,html body #noelbar a{font-size:.72rem!important;padding:.1rem .45rem!important}
 }
