@@ -85,3 +85,10 @@ https://hoachipau.github.io/en-story-taxua.html
 https://hoachipau.github.io/en-stories.html
 https://hoachipau.github.io/en-hoachipau.html
 https://hoachipau.github.io/en-faq.html
+https://hoachipau.github.io/en-prepare.html
+https://hoachipau.github.io/en-glossary.html
+https://hoachipau.github.io/en-map.html
+https://hoachipau.github.io/en-compare.html
+https://hoachipau.github.io/en-finder.html
+https://hoachipau.github.io/en-calculator.html
+https://hoachipau.github.io/en-planner.html
