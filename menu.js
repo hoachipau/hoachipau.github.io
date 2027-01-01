@@ -1,7 +1,7 @@
 (function(){
 if(!window.__gd){window.__gd=1;var l=document.createElement('link');l.rel='stylesheet';l.href='giaodien.css';document.head.appendChild(l)}
 if(!window.__cb){window.__cb=1;var k=document.createElement('script');k.src='canhbao.js';document.head.appendChild(k)}
-var G=[['⛰️ Đỉnh núi',[['dinh.html','Chi tiết từng đỉnh'],['hoachipau.html','🌸 Hoa chi pâu'],['sochinhphuc.html','Sổ chinh phục'],['lich.html','Lịch mùa'],['banco.html','Bản đồ'],['goiy.html','Đỉnh nào hợp với bạn?'],['sosanh.html','So sánh 2 đỉnh'],['kinhnghiem.html','Bài trải nghiệm']]],
+var G=[['⛰️ Đỉnh núi',[['dinh.html','Chi tiết từng đỉnh'],['hoachipau.html','🌸 Hoa chi pâu'],['sochinhphuc.html','Sổ chinh phục'],['lich.html','Lịch mùa'],['banco.html','Bản đồ'],['nguoimoi.html','Người mới leo đỉnh nào'],['goiy.html','Đỉnh nào hợp với bạn?'],['sosanh.html','So sánh 2 đỉnh'],['kinhnghiem.html','Bài trải nghiệm']]],
 ['🎒 Chuẩn bị',[['chuanbi.html','Chuẩn bị chi tiết'],['dodung.html','Danh sách đồ'],['tinh.html','Tính chuyến đi'],['lichtrinh.html','Lịch trình, phiếu báo'],['tetduong.html',(function(d){return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=3)?'Đi đâu dịp 1/1':'Đỉnh đẹp tháng 1'})(new Date())]]],
 ['🛟 An toàn',[['antoan.html','An toàn và sơ cứu'],['faq.html','Hỏi đáp'],['thuatngu.html','Thuật ngữ']]],
 ['🎮 Vui chơi',[['game.html','Game leo núi'],['khinhkhicau.html','Khinh khí cầu'],['sinhton.html','Sinh tồn trên núi'],['dovui.html','Đố vui'],['ghep.html','Ghép độ cao'],['thiep.html','Tạo thiệp'],['./#guianh','📷 Gửi ảnh']]]];
@@ -13,7 +13,8 @@ var keep=box.querySelector('#tg');
 var here=location.pathname.split('/').pop();
 var html='<a href="./" class="mhome">Trang chủ</a>';
 G.forEach(function(g){html+='<details><summary><span class="mi">'+g[0].slice(0,g[0].indexOf(' '))+' </span>'+g[0].slice(g[0].indexOf(' ')+1)+' ▾</summary><div>'+g[1].map(function(x){return '<a href="'+x[0]+'"'+(x[0]===here?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></details>'});
-html+='<a href="en.html" lang="en">EN</a>';
+var al=document.querySelector('link[rel=alternate][hreflang=en]');
+html+='<a href="'+(al?al.href.split('/').pop():'en.html')+'" lang="en">EN</a>';
 box.innerHTML=html;if(keep)box.appendChild(keep);
 var sb=document.createElement('button');sb.type='button';sb.textContent='🔍';sb.setAttribute('aria-label','Tìm kiếm');sb.title='Tìm kiếm';sb.style.cssText='background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:.25rem .4rem';
 sb.onclick=function(){if(window.openSearch)return openSearch();var c=document.createElement('script');c.src='search.js';c.onload=function(){openSearch()};document.head.appendChild(c)};
